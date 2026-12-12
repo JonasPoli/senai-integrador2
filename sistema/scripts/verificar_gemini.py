@@ -100,6 +100,8 @@ def main() -> int:
         vn = r["verificacao_numeros"]
         print(f"   modo={r['modo']}  ferramentas={[c['ferramenta'] for c in r['chamadas']]}  "
               f"números={vn['numeros_na_resposta']} não rastreados={vn['nao_rastreados']}")
+        if r.get("aviso"):
+            print(f"      motivo: {r['aviso']}")
         rel["agente"].append({"pergunta": q, "modo": r["modo"], "resposta": r["resposta"],
                               "ferramentas": [c["ferramenta"] for c in r["chamadas"]], "verificacao_numeros": vn,
                               "aviso": r.get("aviso")})

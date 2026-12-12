@@ -44,7 +44,7 @@ dias_campanha_validade = 75     # por quanto tempo uma CAMPANHA_CLIENTE é consi
 [rag]
 top_k = 3
 limite_similaridade_local = 0.10
-limite_similaridade_gemini = 0.60
+limite_similaridade_gemini = 0.671  # calibrado em 12/12/2026 (scripts/verificar_gemini.py): manuais 0,728-0,783; fora 0,568-0,614
 tamanho_max_trecho = 1400
 
 [api]

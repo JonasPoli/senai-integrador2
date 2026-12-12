@@ -179,6 +179,16 @@ def _schema_gemini(s: dict) -> dict:
     return s
 
 
+def _mensagem_segura(e: Exception, limite: int = 400) -> str:
+    """Mensagem do erro sem a chave (mascara o valor e qualquer trecho parecido com chave do Google)."""
+    msg = str(e).replace("\n", " ")
+    chave = os.environ.get("GEMINI_API_KEY")
+    if chave:
+        msg = msg.replace(chave, "***")
+    msg = re.sub(r"AIza[0-9A-Za-z_\-]{10,}", "***", msg)
+    return msg[:limite]
+
+
 class Agente:
     def __init__(self, env_mcp: dict | None = None, forcar_deterministico: bool = False):
         self.env_mcp = env_mcp or {}
@@ -192,7 +202,8 @@ class Agente:
                     texto = await self._gemini(s, pergunta, registro)
                     registro["modo"] = "gemini"
                 except Exception as e:  # falha do LLM: cai para o modo determinístico, com aviso
-                    registro["aviso"] = f"Gemini indisponível ({type(e).__name__}); resposta em modo determinístico."
+                    registro["aviso"] = (f"Gemini indisponível ({type(e).__name__}: {_mensagem_segura(e)}); "
+                                         "resposta em modo determinístico.")
                     texto = await self._deterministico(s, pergunta, registro)
                     registro["modo"] = "deterministico"
             else:

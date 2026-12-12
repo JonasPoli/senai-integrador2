@@ -1,0 +1,71 @@
+{
+ "modelos": {
+  "modelo": "gemini-2.5-flash",
+  "modelo_embedding": "gemini-embedding-001"
+ },
+ "rag": {
+  "dentro": {
+   "quando um pedido é considerado cancelado?": 0.7282,
+   "qual o nível de serviço da classe B?": 0.7525,
+   "como tratar devoluções nas vendas?": 0.7693,
+   "o que fazer quando o fornecedor atrasa?": 0.7829,
+   "qual o custo de emitir um pedido?": 0.7316,
+   "como converter caixas em unidades?": 0.7741
+  },
+  "fora": {
+   "qual a previsão do tempo para amanhã?": 0.6113,
+   "quem ganhou a copa do mundo?": 0.568,
+   "receita de bolo de cenoura": 0.5943,
+   "qual o salário do gerente?": 0.6135
+  },
+  "limite_atual": 0.6,
+  "limite_sugerido": 0.671
+ },
+ "agente": [
+  {
+   "pergunta": "Quanto comprar do I12 em 24/08/2026 se o fornecedor atrasar 7 dias?",
+   "modo": "deterministico",
+   "resposta": "**Item I12** (Luva de raspa de segurança, classe B, fornecedor F2), revisão de 2026-08-24, com informação até 2026-08-23.\n**Sugestão:** pedir 240 un no cenário base e 380 un com atraso de 7 dias corridos (lote mínimo 115 un, múltiplo 5 un).\n**Risco de ruptura no ciclo:** base 4,9% (meta 5,0%); com atraso e quantidade base 51,8%; com atraso e quantidade ajustada 45,3%.\n**Custo:** manutenção mensal adicional de R$ 304,84 para cobrir o atraso. O item vai para a lista de decisão da gerência (M02, seção 6).\n**Base da decisão:** posição de estoque 661 un (saldo 426 un + 1 pedido(s) em aberto); demanda prevista 37,22 un/dia útil pelo método dia_semana (menor MAE na validação por origem móvel (1,084 un/dia)); prazo efetivo de F2 11,5 ± 4,1 dias corridos (628 pedidos).\n**Ocorrências conhecidas em T:** MIGRACAO_SISTEMA (2025-09-01); PRAZO_PROMETIDO (2026-03-02); ATRASO_ANUNCIADO (2026-07-13)\n**Limitações:** 14 dias de ruptura na janela: a venda registrada subestima a demanda nesses dias (tratamento: imputar). Entregas parciais futuras não são simuladas: cada pedido chega inteiro na data sorteada. O calendário de feriados termina em 2026-10-12; feriados posteriores não são conhecidos.\n**Qualidade dos dados do item:** 38 duplicadas removidas, 96 devoluções fora da demanda, 0 linhas em caixa convertidas, 2 saldos negativos, 14 dias de ruptura na janela.\n**Fontes:** função calcular_reposicao (API /reposicao); (M02, ed. Didática 2.0, seção 2, p. 2); (M02, ed. Didática 2.0, seção 4, p. 3); (M02, ed. Didática 2.0, seção 6, p. 3)",
+   "ferramentas": [
+    "calcular_reposicao",
+    "buscar_manuais",
+    "buscar_manuais",
+    "buscar_manuais"
+   ],
+   "verificacao_numeros": {
+    "numeros_na_resposta": 52,
+    "nao_rastreados": [],
+    "ok": true
+   },
+   "aviso": "Gemini indisponível (ClientError); resposta em modo determinístico."
+  },
+  {
+   "pergunta": "Quando um pedido é considerado cancelado?",
+   "modo": "deterministico",
+   "resposta": "Trechos recuperados dos manuais (do mais ao menos similar):\n- (M03, ed. Didática 2.0, seção 5, p. 2): \"5. Pedidos e recebimentos • Recebimento com data anterior à do pedido é erro de digitação de data. Esse recebimento não entra no cálculo de prazo e não conta como mercadoria recebida; a divergência deve ser reportada ao recebimento. • Pedido sem nenhum recebimento pode estar em aberto ou cancelado sem baixa. A regra de cancelamento (45 dias após a data prometida) está em M02, seção 3. • Entregas parciais geram vários recebimentos para o mesmo pedido. O prazo efetivo é medido até o recebimento qu\"\n- (M02, ed. Didática 2.0, seção 3, p. 2): \"3. Posição de estoque e pedidos em aberto A decisão não se baseia só no saldo físico. A posição de estoque é o saldo físico no último dia útil anterior a T, mais as quantidades ainda a receber dos pedidos em aberto. Pedidos em aberto entram na posição porque a mercadoria virá, mesmo que atrasada. • Um pedido está em aberto se ainda falta receber 5% ou mais da quantidade pedida (M01, seção 2). • Um pedido sem nenhum recebimento, com a data prometida vencida há mais de 45 dias, é considerado cance\"",
+   "ferramentas": [
+    "buscar_manuais"
+   ],
+   "verificacao_numeros": {
+    "numeros_na_resposta": 13,
+    "nao_rastreados": [],
+    "ok": true
+   },
+   "aviso": "Gemini indisponível (ClientError); resposta em modo determinístico."
+  },
+  {
+   "pergunta": "Qual a previsão do tempo para amanhã?",
+   "modo": "deterministico",
+   "resposta": "Trechos recuperados dos manuais (do mais ao menos similar):\n- (M03, ed. Didática 2.0, seção 7, p. 3): \"7. Calendário A empresa trabalha de segunda a sábado, exceto nos feriados do arquivo feriados.csv. Não há venda nem saldo registrado aos domingos e feriados. Ao contar dias de cobertura (prazo mais ciclo), é preciso decidir se a unidade é o dia corrido ou o dia útil, e converter com cuidado: o prazo do fornecedor é em dias corridos, e a demanda é medida em dias úteis.\"\n- (M01, ed. Didática 2.0, seção 2, p. 2): \"2. Fornecedores e prazos Fornecedor Nome Prazo prometido Entregas parciais Pedido mínimo F1 Metalmec Brasil Ltda. 5 dias corridos Não: o pedido chega inteiro, em uma única entrega R$ 800 F2 Industrial Sul Comércio S.A. 8 dias corridos Sim: o pedido pode chegar em mais de uma entrega R$ 1.500 F3 Importadora Norte Ltda. 12 dias corridos Sim: o pedido pode chegar em mais de uma entrega R$ 2.500 O prazo prometido é o número de dias entre a data do pedido e a data em que o fornecedor se compromete a \"",
+   "ferramentas": [
+    "buscar_manuais"
+   ],
+   "verificacao_numeros": {
+    "numeros_na_resposta": 14,
+    "nao_rastreados": [],
+    "ok": true
+   },
+   "aviso": "Gemini indisponível (ClientError); resposta em modo determinístico."
+  }
+ ]
+}
