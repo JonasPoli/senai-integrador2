@@ -1,0 +1,16 @@
+# Material do professor e dados da atividade (não publicar)
+dados/
+manuais/
+atividade/
+LEIA_PRIMEIRO.md
+# PDFs de terceiros: ficam só na cópia local; o índice vai para o repositório
+fontes/**/*.pdf
+referencias/
+# Gerados localmente
+sistema/cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+*.env
+~$*

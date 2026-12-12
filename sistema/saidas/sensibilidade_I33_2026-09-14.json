@@ -1,0 +1,314 @@
+{
+ "tipo": "sensibilidade",
+ "item": "I33",
+ "data_revisao": "2026-09-14",
+ "referencia": {
+  "parametros": {
+   "atraso_dias": 7,
+   "nivel_servico": 0.9,
+   "janela_dias": 182,
+   "metodo_previsao": "dia_semana",
+   "horizonte_dias": 7,
+   "tratamento_ruptura": "imputar",
+   "semente": 2026,
+   "n_simulacoes": 5000
+  },
+  "q_base": 2,
+  "q_atraso": 3,
+  "risco_base": 0.5128,
+  "risco_atraso_q_base": 0.7014,
+  "risco_atraso_q_ajustada": 0.6908,
+  "manutencao_mensal_base_rs": 2.78,
+  "manutencao_mensal_adicional_rs": 1.36,
+  "previsao_media_diaria": 0.2753,
+  "metodo_previsao": "dia_semana",
+  "escalonamento": true
+ },
+ "variacoes": {
+  "atraso_dias": [
+   {
+    "valor": 0,
+    "q_base": 2,
+    "q_atraso": 2,
+    "risco_base": 0.5128,
+    "risco_atraso_q_base": 0.5128,
+    "risco_atraso_q_ajustada": 0.5128,
+    "manutencao_mensal_base_rs": 2.78,
+    "manutencao_mensal_adicional_rs": 0.0,
+    "previsao_media_diaria": 0.2753,
+    "metodo_previsao": "dia_semana",
+    "escalonamento": true
+   },
+   {
+    "valor": 3,
+    "q_base": 2,
+    "q_atraso": 2,
+    "risco_base": 0.5128,
+    "risco_atraso_q_base": 0.6134,
+    "risco_atraso_q_ajustada": 0.6134,
+    "manutencao_mensal_base_rs": 2.78,
+    "manutencao_mensal_adicional_rs": 0.0,
+    "previsao_media_diaria": 0.2753,
+    "metodo_previsao": "dia_semana",
+    "escalonamento": true
+   },
+   {
+    "valor": 7,
+    "q_base": 2,
+    "q_atraso": 3,
+    "risco_base": 0.5128,
+    "risco_atraso_q_base": 0.7014,
+    "risco_atraso_q_ajustada": 0.6908,
+    "manutencao_mensal_base_rs": 2.78,
+    "manutencao_mensal_adicional_rs": 1.36,
+    "previsao_media_diaria": 0.2753,
+    "metodo_previsao": "dia_semana",
+    "escalonamento": true
+   },
+   {
+    "valor": 14,
+    "q_base": 2,
+    "q_atraso": 3,
+    "risco_base": 0.5128,
+    "risco_atraso_q_base": 0.8114,
+    "risco_atraso_q_ajustada": 0.8006,
+    "manutencao_mensal_base_rs": 2.78,
+    "manutencao_mensal_adicional_rs": 1.36,
+    "previsao_media_diaria": 0.2753,
+    "metodo_previsao": "dia_semana",
+    "escalonamento": true
+   }
+  ],
+  "nivel_servico": [
+   {
+    "valor": 0.9,
+    "q_base": 2,
+    "q_atraso": 3,
+    "risco_base": 0.5128,
+    "risco_atraso_q_base": 0.7014,
+    "risco_atraso_q_ajustada": 0.6908,
+    "manutencao_mensal_base_rs": 2.78,
+    "manutencao_mensal_adicional_rs": 1.36,
+    "previsao_media_diaria": 0.2753,
+    "metodo_previsao": "dia_semana",
+    "escalonamento": true
+   },
+   {
+    "valor": 0.95,
+    "q_base": 4,
+    "q_atraso": 4,
+    "risco_base": 0.4888,
+    "risco_atraso_q_base": 0.6836,
+    "risco_atraso_q_ajustada": 0.6836,
+    "manutencao_mensal_base_rs": 3.55,
+    "manutencao_mensal_adicional_rs": 0.0,
+    "previsao_media_diaria": 0.2753,
+    "metodo_previsao": "dia_semana",
+    "escalonamento": true
+   },
+   {
+    "valor": 0.98,
+    "q_base": 6,
+    "q_atraso": 6,
+    "risco_base": 0.4798,
+    "risco_atraso_q_base": 0.6766,
+    "risco_atraso_q_ajustada": 0.6766,
+    "manutencao_mensal_base_rs": 4.35,
+    "manutencao_mensal_adicional_rs": 0.0,
+    "previsao_media_diaria": 0.2753,
+    "metodo_previsao": "dia_semana",
+    "escalonamento": true
+   },
+   {
+    "valor": 0.99,
+    "q_base": 7,
+    "q_atraso": 8,
+    "risco_base": 0.478,
+    "risco_atraso_q_base": 0.6754,
+    "risco_atraso_q_ajustada": 0.6742,
+    "manutencao_mensal_base_rs": 4.75,
+    "manutencao_mensal_adicional_rs": 1.36,
+    "previsao_media_diaria": 0.2753,
+    "metodo_previsao": "dia_semana",
+    "escalonamento": true
+   }
+  ],
+  "janela_dias": [
+   {
+    "valor": 91,
+    "q_base": 2,
+    "q_atraso": 2,
+    "risco_base": 0.4626,
+    "risco_atraso_q_base": 0.628,
+    "risco_atraso_q_ajustada": 0.628,
+    "manutencao_mensal_base_rs": 3.05,
+    "manutencao_mensal_adicional_rs": 0.0,
+    "previsao_media_diaria": 0.2523,
+    "metodo_previsao": "dia_semana",
+    "escalonamento": true
+   },
+   {
+    "valor": 182,
+    "q_base": 2,
+    "q_atraso": 3,
+    "risco_base": 0.5128,
+    "risco_atraso_q_base": 0.7014,
+    "risco_atraso_q_ajustada": 0.6908,
+    "manutencao_mensal_base_rs": 2.78,
+    "manutencao_mensal_adicional_rs": 1.36,
+    "previsao_media_diaria": 0.2753,
+    "metodo_previsao": "dia_semana",
+    "escalonamento": true
+   },
+   {
+    "valor": 364,
+    "q_base": 2,
+    "q_atraso": 2,
+    "risco_base": 0.4734,
+    "risco_atraso_q_base": 0.6416,
+    "risco_atraso_q_ajustada": 0.6416,
+    "manutencao_mensal_base_rs": 2.97,
+    "manutencao_mensal_adicional_rs": 0.0,
+    "previsao_media_diaria": 0.2571,
+    "metodo_previsao": "dia_semana",
+    "escalonamento": true
+   }
+  ],
+  "horizonte_dias": [
+   {
+    "valor": 7,
+    "q_base": 2,
+    "q_atraso": 3,
+    "risco_base": 0.5128,
+    "risco_atraso_q_base": 0.7014,
+    "risco_atraso_q_ajustada": 0.6908,
+    "manutencao_mensal_base_rs": 2.78,
+    "manutencao_mensal_adicional_rs": 1.36,
+    "previsao_media_diaria": 0.2753,
+    "metodo_previsao": "dia_semana",
+    "escalonamento": true
+   },
+   {
+    "valor": 14,
+    "q_base": 4,
+    "q_atraso": 5,
+    "risco_base": 0.5454,
+    "risco_atraso_q_base": 0.7176,
+    "risco_atraso_q_ajustada": 0.7076,
+    "manutencao_mensal_base_rs": 3.98,
+    "manutencao_mensal_adicional_rs": 1.36,
+    "previsao_media_diaria": 0.2808,
+    "metodo_previsao": "dia_semana",
+    "escalonamento": true
+   }
+  ],
+  "metodo_previsao": [
+   {
+    "valor": "media",
+    "q_base": 2,
+    "q_atraso": 3,
+    "risco_base": 0.5512,
+    "risco_atraso_q_base": 0.7076,
+    "risco_atraso_q_ajustada": 0.696,
+    "manutencao_mensal_base_rs": 2.73,
+    "manutencao_mensal_adicional_rs": 1.36,
+    "previsao_media_diaria": 0.2873,
+    "metodo_previsao": "media",
+    "escalonamento": true
+   },
+   {
+    "valor": "media_movel",
+    "q_base": 3,
+    "q_atraso": 3,
+    "risco_base": 0.5604,
+    "risco_atraso_q_base": 0.752,
+    "risco_atraso_q_ajustada": 0.752,
+    "manutencao_mensal_base_rs": 2.97,
+    "manutencao_mensal_adicional_rs": 0.0,
+    "previsao_media_diaria": 0.3043,
+    "metodo_previsao": "media_movel",
+    "escalonamento": true
+   },
+   {
+    "valor": "ses",
+    "q_base": 4,
+    "q_atraso": 4,
+    "risco_base": 0.663,
+    "risco_atraso_q_base": 0.8306,
+    "risco_atraso_q_ajustada": 0.8306,
+    "manutencao_mensal_base_rs": 3.04,
+    "manutencao_mensal_adicional_rs": 0.0,
+    "previsao_media_diaria": 0.3554,
+    "metodo_previsao": "ses",
+    "escalonamento": true
+   },
+   {
+    "valor": "dia_semana",
+    "q_base": 2,
+    "q_atraso": 3,
+    "risco_base": 0.5128,
+    "risco_atraso_q_base": 0.7014,
+    "risco_atraso_q_ajustada": 0.6908,
+    "manutencao_mensal_base_rs": 2.78,
+    "manutencao_mensal_adicional_rs": 1.36,
+    "previsao_media_diaria": 0.2753,
+    "metodo_previsao": "dia_semana",
+    "escalonamento": true
+   },
+   {
+    "valor": "sazonal",
+    "q_base": 3,
+    "q_atraso": 4,
+    "risco_base": 0.6316,
+    "risco_atraso_q_base": 0.8044,
+    "risco_atraso_q_ajustada": 0.796,
+    "manutencao_mensal_base_rs": 2.8,
+    "manutencao_mensal_adicional_rs": 1.36,
+    "previsao_media_diaria": 0.332,
+    "metodo_previsao": "sazonal",
+    "escalonamento": true
+   }
+  ],
+  "tratamento_ruptura": [
+   {
+    "valor": "incluir",
+    "q_base": 2,
+    "q_atraso": 2,
+    "risco_base": 0.514,
+    "risco_atraso_q_base": 0.6702,
+    "risco_atraso_q_ajustada": 0.6702,
+    "manutencao_mensal_base_rs": 2.84,
+    "manutencao_mensal_adicional_rs": 0.0,
+    "previsao_media_diaria": 0.2674,
+    "metodo_previsao": "dia_semana",
+    "escalonamento": true
+   },
+   {
+    "valor": "descartar",
+    "q_base": 2,
+    "q_atraso": 2,
+    "risco_base": 0.4532,
+    "risco_atraso_q_base": 0.637,
+    "risco_atraso_q_ajustada": 0.637,
+    "manutencao_mensal_base_rs": 2.99,
+    "manutencao_mensal_adicional_rs": 0.0,
+    "previsao_media_diaria": 0.2529,
+    "metodo_previsao": "dia_semana",
+    "escalonamento": true
+   },
+   {
+    "valor": "imputar",
+    "q_base": 2,
+    "q_atraso": 3,
+    "risco_base": 0.5128,
+    "risco_atraso_q_base": 0.7014,
+    "risco_atraso_q_ajustada": 0.6908,
+    "manutencao_mensal_base_rs": 2.78,
+    "manutencao_mensal_adicional_rs": 1.36,
+    "previsao_media_diaria": 0.2753,
+    "metodo_previsao": "dia_semana",
+    "escalonamento": true
+   }
+  ]
+ }
+}

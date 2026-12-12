@@ -1,0 +1,40 @@
+{
+ "caixas_I05": {
+  "2025-08": {
+   "dias_com_venda": 26,
+   "media_sem_conversao": 29.1,
+   "media_com_conversao": 349.4,
+   "linhas_cx": 5063
+  },
+  "2025-09": {
+   "dias_com_venda": 26,
+   "media_sem_conversao": 354.7,
+   "media_com_conversao": 354.7,
+   "linhas_cx": 0
+  }
+ },
+ "saldo_negativo_I07": {
+  "data": "2025-08-14",
+  "saldo_registrado": -300.0,
+  "saldo": 2330.0,
+  "reconstituido": true,
+  "base_reconstituicao": "2025-08-13"
+ },
+ "recebimento_invalido_PC001503": {
+  "data_pedido": "2026-03-23",
+  "data_recebimento": "2026-03-07",
+  "quantidade": 1550.0,
+  "situacao_em_2026_05_25": "cancelado",
+  "recebido_considerado": 0.0
+ },
+ "totais_base": {
+  "linhas": 892979,
+  "duplicadas": 2673,
+  "devolucoes_distintas": 4587,
+  "linhas_cx_convertidas": 50052,
+  "saldos_negativos": 30,
+  "recebimentos_data_invalida": 8,
+  "pedidos_sem_recebimento_em_31_10_2026": 44,
+  "pedidos_cancelados_em_01_11_2026": 11
+ }
+}

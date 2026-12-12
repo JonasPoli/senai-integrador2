@@ -1,0 +1,26 @@
+{
+ "tipo": "verificacao_retrospectiva",
+ "aviso": "Usa dados POSTERIORES à data da decisão. Não faz parte da decisão tomada em T.",
+ "item": "I01",
+ "data_revisao": "2026-06-15",
+ "periodo": [
+  "2026-06-15",
+  "2026-06-27"
+ ],
+ "dias_uteis_observados": 12,
+ "vendas_registradas_periodo": 5531.0,
+ "venda_media_diaria_observada": 460.9167,
+ "previsao_media_diaria": 475.1946,
+ "previsao_sem_sazonalidade": 475.1946,
+ "dias_ruptura_observados": 0,
+ "datas_ruptura": [],
+ "quantidade_sugerida_base": 1440,
+ "risco_previsto_base": 0.0022,
+ "pedido_real_empresa": [
+  {
+   "pedido": "PC001890",
+   "quantidade": 3030,
+   "chegada": "2026-06-20"
+  }
+ ]
+}

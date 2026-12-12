@@ -1,0 +1,277 @@
+[
+ {
+  "pergunta": "Quanto comprar do I01 em 15/06/2026 se o fornecedor atrasar 7 dias?",
+  "inicio": "2026-12-12T11:49:33",
+  "chamadas": [
+   {
+    "ferramenta": "calcular_reposicao",
+    "argumentos": {
+     "item": "I01",
+     "data_revisao": "2026-06-15",
+     "atraso_dias": 7
+    },
+    "resultado": {
+     "chaves": [
+      "tipo",
+      "parametros",
+      "item",
+      "informacao_usada_ate",
+      "historico_suficiente",
+      "qualidade",
+      "demanda",
+      "prazo"
+     ]
+    }
+   },
+   {
+    "ferramenta": "buscar_manuais",
+    "argumentos": {
+     "pergunta": "nível de serviço por classe risco máximo de ruptura"
+    },
+    "resultado": {
+     "mensagem": null,
+     "encontrado": true
+    }
+   },
+   {
+    "ferramenta": "buscar_manuais",
+    "argumentos": {
+     "pergunta": "quantidade a pedir lote mínimo múltiplo de embalagem"
+    },
+    "resultado": {
+     "mensagem": null,
+     "encontrado": true
+    }
+   },
+   {
+    "ferramenta": "buscar_manuais",
+    "argumentos": {
+     "pergunta": "conduta quando o fornecedor atrasa escalonamento"
+    },
+    "resultado": {
+     "mensagem": null,
+     "encontrado": true
+    }
+   }
+  ],
+  "aviso": "GEMINI_API_KEY não definida: modo determinístico (mesmas ferramentas, sem LLM).",
+  "parametros_extraidos": {
+   "item": "I01",
+   "data_revisao": "2026-06-15",
+   "atraso_dias": 7
+  },
+  "modo": "deterministico",
+  "resposta": "**Item I01** (Rolamento rígido de esferas 6205, classe A, fornecedor F1), revisão de 2026-06-15, com informação até 2026-06-14.\n**Sugestão:** pedir 1.440 un no cenário base e 3.570 un com atraso de 7 dias corridos (lote mínimo 1.440 un, múltiplo 10 un).\n**Risco de ruptura no ciclo:** base 0,2% (meta 2,0%); com atraso e quantidade base 97,9%; com atraso e quantidade ajustada 41,9%.\n**Custo:** manutenção mensal adicional de R$ 2.637,37 para cobrir o atraso. O item vai para a lista de decisão da gerência (M02, seção 6).\n**Base da decisão:** posição de estoque 5.666 un (saldo 5.666 un + 0 pedido(s) em aberto); demanda prevista 475,19 un/dia útil pelo método media (menor MAE na validação por origem móvel (22,881 un/dia)); prazo efetivo de F1 5,6 ± 0,9 dias corridos (557 pedidos).\n**Ocorrências conhecidas em T:** MIGRACAO_SISTEMA (2025-09-01)\n**Limitações:** Entregas parciais futuras não são simuladas: cada pedido chega inteiro na data sorteada.\n**Qualidade dos dados do item:** 240 duplicadas removidas, 318 devoluções fora da demanda, 0 linhas em caixa convertidas, 0 saldos negativos, 0 dias de ruptura na janela.\n**Fontes:** função calcular_reposicao (API /reposicao); (M02, ed. Didática 2.0, seção 2, p. 2); (M02, ed. Didática 2.0, seção 4, p. 3); (M02, ed. Didática 2.0, seção 6, p. 3)",
+  "verificacao_numeros": {
+   "numeros_na_resposta": 43,
+   "nao_rastreados": [],
+   "ok": true
+  }
+ },
+ {
+  "pergunta": "Quanto comprar do I33 em 14/09/2026 se o fornecedor atrasar 7 dias?",
+  "inicio": "2026-12-12T11:49:36",
+  "chamadas": [
+   {
+    "ferramenta": "calcular_reposicao",
+    "argumentos": {
+     "item": "I33",
+     "data_revisao": "2026-09-14",
+     "atraso_dias": 7
+    },
+    "resultado": {
+     "chaves": [
+      "tipo",
+      "parametros",
+      "item",
+      "informacao_usada_ate",
+      "historico_suficiente",
+      "qualidade",
+      "demanda",
+      "prazo"
+     ]
+    }
+   },
+   {
+    "ferramenta": "buscar_manuais",
+    "argumentos": {
+     "pergunta": "nível de serviço por classe risco máximo de ruptura"
+    },
+    "resultado": {
+     "mensagem": null,
+     "encontrado": true
+    }
+   },
+   {
+    "ferramenta": "buscar_manuais",
+    "argumentos": {
+     "pergunta": "quantidade a pedir lote mínimo múltiplo de embalagem"
+    },
+    "resultado": {
+     "mensagem": null,
+     "encontrado": true
+    }
+   },
+   {
+    "ferramenta": "buscar_manuais",
+    "argumentos": {
+     "pergunta": "conduta quando o fornecedor atrasa escalonamento"
+    },
+    "resultado": {
+     "mensagem": null,
+     "encontrado": true
+    }
+   }
+  ],
+  "aviso": "GEMINI_API_KEY não definida: modo determinístico (mesmas ferramentas, sem LLM).",
+  "parametros_extraidos": {
+   "item": "I33",
+   "data_revisao": "2026-09-14",
+   "atraso_dias": 7
+  },
+  "modo": "deterministico",
+  "resposta": "**Item I33** (Lâmpada LED industrial 150 W, classe C, fornecedor F3), revisão de 2026-09-14, com informação até 2026-09-13.\n**Sugestão:** pedir 2 un no cenário base e 3 un com atraso de 7 dias corridos (lote mínimo 1 un, múltiplo 1 un).\n**Risco de ruptura no ciclo:** base 51,3% (meta 10,0%); com atraso e quantidade base 70,1%; com atraso e quantidade ajustada 69,1%.\n**Custo:** manutenção mensal adicional de R$ 1,36 para cobrir o atraso. O item vai para a lista de decisão da gerência (M02, seção 6).\n**Base da decisão:** posição de estoque 6 un (saldo 2 un + 2 pedido(s) em aberto); demanda prevista 0,28 un/dia útil pelo método dia_semana (menor MAE na validação por origem móvel (0,114 un/dia)); prazo efetivo de F3 17,9 ± 7,0 dias corridos (448 pedidos).\n**Ocorrências conhecidas em T:** MIGRACAO_SISTEMA (2025-09-01); ATRASO_ANUNCIADO (2026-09-10)\n**Limitações:** 7 dias de ruptura na janela: a venda registrada subestima a demanda nesses dias (tratamento: imputar). Há pedido em aberto com data prometida vencida: a chegada é incerta e foi simulada condicionada à idade do pedido. Mesmo com quantidade muito grande o risco no ciclo não cai abaixo de 47,4%: a ruptura tende a ocorrer antes da chegada do pedido e não depende da quantidade. A quantidade foi dimensionada para o período após a chegada; antecipar a entrega exige decisão da gerência. Demanda de baixo giro: a aproximação normal não é adequada; quantidade definida por simulação. Entregas parciais futuras não são simuladas: cada pedido chega inteiro na data sorteada. O calendário de feriados termina em 2026-10-12; feriados posteriores não são conhecidos.\n**Qualidade dos dados do item:** 0 duplicadas removidas, 0 devoluções fora da demanda, 0 linhas em caixa convertidas, 0 saldos negativos, 7 dias de ruptura na janela.\n**Fontes:** função calcular_reposicao (API /reposicao); (M02, ed. Didática 2.0, seção 2, p. 2); (M02, ed. Didática 2.0, seção 4, p. 3); (M02, ed. Didática 2.0, seção 6, p. 3)",
+  "verificacao_numeros": {
+   "numeros_na_resposta": 51,
+   "nao_rastreados": [],
+   "ok": true
+  }
+ },
+ {
+  "pergunta": "Quando um pedido é considerado cancelado?",
+  "inicio": "2026-12-12T11:49:40",
+  "chamadas": [
+   {
+    "ferramenta": "buscar_manuais",
+    "argumentos": {
+     "pergunta": "Quando um pedido é considerado cancelado?"
+    },
+    "resultado": {
+     "mensagem": null,
+     "encontrado": true
+    }
+   }
+  ],
+  "aviso": "GEMINI_API_KEY não definida: modo determinístico (mesmas ferramentas, sem LLM).",
+  "parametros_extraidos": {},
+  "modo": "deterministico",
+  "resposta": "Trechos recuperados dos manuais (do mais ao menos similar):\n- (M03, ed. Didática 2.0, seção 9, p. 3): \"9. Relatório de qualidade Toda análise deve apresentar, no mínimo: linhas lidas, linhas duplicadas removidas, devoluções, linhas em caixa convertidas, saldos negativos encontrados, recebimentos com data inválida, pedidos considerados cancelados e dias de ruptura do item.\"\n- (M02, ed. Didática 2.0, seção 3, p. 2): \"3. Posição de estoque e pedidos em aberto A decisão não se baseia só no saldo físico. A posição de estoque é o saldo físico no último dia útil anterior a T, mais as quantidades ainda a receber dos pedidos em aberto. Pedidos em aberto entram na posição porque a mercadoria virá, mesmo que atrasada. • Um pedido está em aberto se ainda falta receber 5% ou mais da quantidade pedida (M01, seção 2). • Um pedido sem nenhum recebimento, com a data prometida vencida há mais de 45 dias, é considerado cance\"",
+  "verificacao_numeros": {
+   "numeros_na_resposta": 11,
+   "nao_rastreados": [],
+   "ok": true
+  }
+ },
+ {
+  "pergunta": "Qual a previsão do tempo para amanhã?",
+  "inicio": "2026-12-12T11:49:42",
+  "chamadas": [
+   {
+    "ferramenta": "buscar_manuais",
+    "argumentos": {
+     "pergunta": "Qual a previsão do tempo para amanhã?"
+    },
+    "resultado": {
+     "mensagem": "Não encontrei trecho nos manuais M01, M02 e M03 que trate desta pergunta. Não vou responder com uma regra que não está documentada.",
+     "encontrado": false
+    }
+   }
+  ],
+  "aviso": "GEMINI_API_KEY não definida: modo determinístico (mesmas ferramentas, sem LLM).",
+  "parametros_extraidos": {},
+  "modo": "deterministico",
+  "resposta": "Não encontrei trecho nos manuais M01, M02 e M03 que trate desta pergunta. Não vou responder com uma regra que não está documentada.",
+  "verificacao_numeros": {
+   "numeros_na_resposta": 0,
+   "nao_rastreados": [],
+   "ok": true
+  }
+ },
+ {
+  "pergunta": "Quanto comprar do I99 em 2026-06-15?",
+  "inicio": "2026-12-12T11:49:44",
+  "chamadas": [
+   {
+    "ferramenta": "calcular_reposicao",
+    "argumentos": {
+     "item": "I99",
+     "data_revisao": "2026-06-15"
+    },
+    "resultado": {
+     "erro": "ItemInexistente",
+     "mensagem": "Item 'I99' não existe no cadastro."
+    }
+   }
+  ],
+  "aviso": "GEMINI_API_KEY não definida: modo determinístico (mesmas ferramentas, sem LLM).",
+  "parametros_extraidos": {
+   "item": "I99",
+   "data_revisao": "2026-06-15"
+  },
+  "modo": "deterministico",
+  "resposta": "Não foi possível calcular: Item 'I99' não existe no cadastro. Itens válidos: I01 a I40 (ferramenta listar_itens).",
+  "verificacao_numeros": {
+   "numeros_na_resposta": 0,
+   "nao_rastreados": [],
+   "ok": true
+  }
+ },
+ {
+  "pergunta": "Quanto comprar do I01 em 2026-12-07?",
+  "inicio": "2026-12-12T11:49:46",
+  "chamadas": [
+   {
+    "ferramenta": "calcular_reposicao",
+    "argumentos": {
+     "item": "I01",
+     "data_revisao": "2026-12-07"
+    },
+    "resultado": {
+     "erro": "DataForaDosDados",
+     "mensagem": "A data de revisão 2026-12-07 exige dados até 2026-12-06, mas o último dado disponível é de 2026-10-31 (M03, seção 8, p. 3). Escolha uma data até 2026-11-01."
+    }
+   }
+  ],
+  "aviso": "GEMINI_API_KEY não definida: modo determinístico (mesmas ferramentas, sem LLM).",
+  "parametros_extraidos": {
+   "item": "I01",
+   "data_revisao": "2026-12-07"
+  },
+  "modo": "deterministico",
+  "resposta": "Não foi possível calcular: A data de revisão 2026-12-07 exige dados até 2026-12-06, mas o último dado disponível é de 2026-10-31 (M03, seção 8, p. 3). Escolha uma data até 2026-11-01.",
+  "verificacao_numeros": {
+   "numeros_na_resposta": 14,
+   "nao_rastreados": [],
+   "ok": true
+  }
+ },
+ {
+  "pergunta": "Quanto comprar do I01 em 15/06/2026?",
+  "inicio": "2026-12-12T11:49:49",
+  "chamadas": [
+   {
+    "ferramenta": "calcular_reposicao",
+    "argumentos": {
+     "item": "I01",
+     "data_revisao": "2026-06-15"
+    },
+    "resultado": {
+     "erro": "API_INDISPONIVEL",
+     "mensagem": "A API de dados não respondeu em http://127.0.0.1:8999 (ConnectError). Nenhum número pode ser calculado."
+    }
+   }
+  ],
+  "aviso": "GEMINI_API_KEY não definida: modo determinístico (mesmas ferramentas, sem LLM).",
+  "parametros_extraidos": {
+   "item": "I01",
+   "data_revisao": "2026-06-15"
+  },
+  "modo": "deterministico",
+  "resposta": "Os dados estão indisponíveis: a API local não respondeu. Nenhuma quantidade pode ser sugerida agora. Tente novamente quando a API estiver no ar.",
+  "verificacao_numeros": {
+   "numeros_na_resposta": 0,
+   "nao_rastreados": [],
+   "ok": true
+  }
+ }
+]

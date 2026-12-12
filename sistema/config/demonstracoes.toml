@@ -1,0 +1,22 @@
+# Decisões de demonstração escolhidas pela equipe (justificativa no capítulo, seção 5.1).
+# Os mesmos parâmetros de decisão (padrões de parametros.toml) valem para todas.
+
+[[decisao]]
+cenario = "Item estável, fornecedor pontual"
+item = "I01"
+data_revisao = "2026-06-15"
+
+[[decisao]]
+cenario = "Item sazonal, pico à frente"
+item = "I07"
+data_revisao = "2026-09-21"
+
+[[decisao]]
+cenario = "Giro baixo, fornecedor instável"
+item = "I33"
+data_revisao = "2026-09-14"
+
+[[decisao]]
+cenario = "Período com zeros por ruptura"
+item = "I12"
+data_revisao = "2026-08-24"

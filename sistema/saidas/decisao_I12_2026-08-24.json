@@ -1,0 +1,384 @@
+{
+ "tipo": "decisao",
+ "parametros": {
+  "atraso_dias": 7,
+  "janela_dias": 182,
+  "metodo_previsao": "auto",
+  "horizonte_dias": 7,
+  "tratamento_ruptura": "imputar",
+  "metodo_estoque": "auto",
+  "n_simulacoes": 5000,
+  "semente": 2026,
+  "nivel_servico": 0.95,
+  "nivel_servico_politica": 0.95,
+  "item": "I12",
+  "data_revisao": "2026-08-24"
+ },
+ "item": {
+  "codigo": "I12",
+  "descricao": "Luva de raspa de segurança",
+  "classe": "B",
+  "fornecedor": "F2",
+  "lote_minimo": 115.0,
+  "multiplo_embalagem": 5.0,
+  "custo_unitario_rs": 108.87
+ },
+ "informacao_usada_ate": "2026-08-23",
+ "historico_suficiente": true,
+ "qualidade": {
+  "periodo": {
+   "inicio": "2025-05-02",
+   "fim": "2026-08-23"
+  },
+  "linhas_lidas": 780216,
+  "arquivos_vendas": 18,
+  "geral": {
+   "duplicadas_removidas": 2309,
+   "devolucoes": 4012,
+   "linhas_cx_convertidas": 50052,
+   "saldos_negativos": 26,
+   "recebimentos_data_invalida": 8,
+   "pedidos_cancelados": 11
+  },
+  "item": {
+   "linhas": 9819,
+   "duplicadas_removidas": 38,
+   "devolucoes": 96,
+   "devolucoes_unidades": 178.0,
+   "linhas_cx_convertidas": 0,
+   "saldos_negativos": 2,
+   "recebimentos_data_invalida": 0,
+   "pedidos_cancelados": [
+    "PC000240",
+    "PC001309"
+   ],
+   "dias_ruptura_janela": 14,
+   "inicio_janela": "2026-02-23"
+  },
+  "fonte": "M03, seção 9, p. 3"
+ },
+ "demanda": {
+  "janela": {
+   "inicio": "2026-02-23",
+   "fim": "2026-08-23",
+   "dias_uteis": 152,
+   "dias_usados": 152
+  },
+  "dias_ruptura_janela": 14,
+  "media_janela": 36.6423,
+  "desvio_janela": 14.6567,
+  "comparacao_tratamentos": {
+   "descartar": {
+    "dias": 138,
+    "media": 36.775,
+    "desvio": 15.078
+   },
+   "incluir": {
+    "dias": 152,
+    "media": 33.5,
+    "desvio": 17.734
+   },
+   "imputar": {
+    "dias": 152,
+    "media": 36.642,
+    "desvio": 14.657
+   }
+  },
+  "distribuicao": {
+   "media": 36.6423,
+   "desvio": 14.6567,
+   "n": 152,
+   "familia": "normal",
+   "assimetria": 0.428,
+   "shapiro_p": 0.0264,
+   "normal_adequada": true,
+   "motivo": "assimetria pequena: aproximação normal aceitável"
+  },
+  "metodo_previsao": "dia_semana",
+  "motivo_metodo": "menor MAE na validação por origem móvel (1,084 un/dia)",
+  "previsao_media_diaria": 37.2178,
+  "desvio_diario_usado": 14.8869,
+  "previsao_sem_sazonalidade": 36.6423,
+  "detalhe_previsao": {
+   "valor": 37.2178,
+   "valido": true
+  },
+  "fatores_dia_semana": {
+   "0": 1.2588,
+   "1": 1.2319,
+   "2": 1.0435,
+   "3": 0.9848,
+   "4": 0.9517,
+   "5": 0.5119
+  },
+  "dias_uteis_previstos": 16,
+  "validacao_origem_movel": {
+   "dia_semana": {
+    "n_origens": 12,
+    "MAE": 1.0836,
+    "RMSE": 1.5007,
+    "MAPE_pct": 2.89,
+    "vies": -0.2736,
+    "cobertura_80": 1.0
+   },
+   "ingenuo_semanal": {
+    "n_origens": 12,
+    "MAE": 3.1616,
+    "RMSE": 4.0984,
+    "MAPE_pct": 8.35,
+    "vies": 0.8224,
+    "cobertura_80": 0.667
+   },
+   "media": {
+    "n_origens": 12,
+    "MAE": 1.4699,
+    "RMSE": 1.7986,
+    "MAPE_pct": 3.82,
+    "vies": 1.0229,
+    "cobertura_80": 1.0
+   },
+   "media_movel": {
+    "n_origens": 12,
+    "MAE": 2.3208,
+    "RMSE": 2.6745,
+    "MAPE_pct": 6.05,
+    "vies": 1.7155,
+    "cobertura_80": 0.917
+   },
+   "sazonal": {
+    "n_origens": 10,
+    "MAE": 4.1872,
+    "RMSE": 5.0595,
+    "MAPE_pct": 10.95,
+    "vies": 0.7963,
+    "cobertura_80": 0.5
+   },
+   "ses": {
+    "n_origens": 12,
+    "MAE": 4.6431,
+    "RMSE": 5.2414,
+    "MAPE_pct": 12.11,
+    "vies": 4.6431,
+    "cobertura_80": 0.5
+   }
+  }
+ },
+ "prazo": {
+  "fornecedor": "F2",
+  "prazo_prometido_dias": 8.0,
+  "n_observados": 628,
+  "media_corridos": 11.519,
+  "desvio_corridos": 4.052,
+  "media_uteis": 9.9,
+  "desvio_uteis": 3.467,
+  "p90_corridos": 17.3,
+  "maximo_corridos": 39.0,
+  "pct_no_prazo": 0.256,
+  "pedidos_parciais": 151,
+  "pedidos_em_aberto_fornecedor": 19
+ },
+ "posicao_estoque": {
+  "saldo_fisico": {
+   "saldo": 426.0,
+   "data": "2026-08-23",
+   "reconstituido": false
+  },
+  "pedidos_em_aberto": [
+   {
+    "pedido": "PC002198",
+    "data_pedido": "2026-08-17",
+    "data_prometida": "2026-08-25",
+    "quantidade_pedida": 235.0,
+    "recebido": 0.0,
+    "a_receber": 235.0,
+    "dias_em_aberto": 7,
+    "dias_vencido": -1,
+    "atrasado": false,
+    "entrega_anunciada": null,
+    "chegada_minima_offset": null
+   }
+  ],
+  "pedidos_cancelados_desconsiderados": [
+   "PC000240",
+   "PC001309"
+  ],
+  "posicao": 661.0,
+  "fonte": "M02, ed. 2.0, seção 3, p. 2-3"
+ },
+ "ocorrencias": [
+  {
+   "horario": "2025-09-01T08:00:00-03:00",
+   "tipo": "MIGRACAO_SISTEMA",
+   "fornecedor": "TODOS",
+   "item": "TODOS",
+   "descricao": "Migração do sistema de vendas concluída em 31/08/2025; a partir de 01/09/2025 todas as quantidades são registradas em unidades (UN)"
+  },
+  {
+   "horario": "2026-03-02T08:00:00-03:00",
+   "tipo": "PRAZO_PROMETIDO",
+   "fornecedor": "F2",
+   "item": "TODOS",
+   "descricao": "Industrial Sul reitera o prazo prometido de 8 dias corridos e informa que as entregas parciais continuam permitidas"
+  },
+  {
+   "horario": "2026-07-13T15:20:00-03:00",
+   "tipo": "ATRASO_ANUNCIADO",
+   "fornecedor": "F2",
+   "item": "I12",
+   "descricao": "Fornecedor informa que o pedido PC002000 só será entregue em 10/08/2026 (falta de matéria-prima)"
+  }
+ ],
+ "cenario_base": {
+  "atraso_dias": 0,
+  "prazo_medio_uteis": 9.9,
+  "prazo_desvio_uteis": 3.467,
+  "ciclo_uteis": 6,
+  "formula_normal": {
+   "dias_cobertura": 15.9,
+   "demanda_media_cobertura": 591.751,
+   "desvio_cobertura": 142.034,
+   "z": 1.645,
+   "estoque_seguranca": 233.625,
+   "estoque_necessario": 825.376
+  },
+  "necessidade_liquida": 164.376,
+  "quantidade_formula": 165,
+  "quantidade_simulacao": 240,
+  "meta_atingivel": true,
+  "piso_risco": 0.0286,
+  "criterio_busca": "risco_ruptura",
+  "quantidade_sugerida": 240,
+  "metodo_quantidade": "simulação (menor Q com risco <= alvo)",
+  "risco_com_quantidade_sugerida": {
+   "Q": 240.0,
+   "risco_ruptura": 0.0494,
+   "risco_antes_chegada_pedido": 0.0286,
+   "risco_apos_chegada_pedido": 0.0226,
+   "unidades_perdidas_media": 3.5035,
+   "nivel_atendimento_unidades": 0.9938,
+   "estoque_medio": 363.6453,
+   "dias_ciclo_medio": 18.4716,
+   "n_simulacoes": 5000
+  },
+  "risco_sem_pedido": {
+   "Q": 0.0,
+   "risco_ruptura": 0.2582,
+   "risco_antes_chegada_pedido": 0.0286,
+   "risco_apos_chegada_pedido": 0.2408,
+   "unidades_perdidas_media": 29.564,
+   "nivel_atendimento_unidades": 0.9481,
+   "estoque_medio": 278.5097,
+   "dias_ciclo_medio": 18.4716,
+   "n_simulacoes": 5000
+  }
+ },
+ "cenario_atraso": {
+  "atraso_dias": 7,
+  "prazo_medio_uteis": 15.715,
+  "prazo_desvio_uteis": 3.491,
+  "ciclo_uteis": 6,
+  "formula_normal": {
+   "dias_cobertura": 21.715,
+   "demanda_media_cobertura": 808.183,
+   "desvio_cobertura": 147.293,
+   "z": 1.645,
+   "estoque_seguranca": 242.275,
+   "estoque_necessario": 1050.458
+  },
+  "necessidade_liquida": 389.458,
+  "quantidade_formula": 390,
+  "quantidade_simulacao": 380,
+  "meta_atingivel": false,
+  "piso_risco": 0.423,
+  "criterio_busca": "risco_apos_chegada_pedido",
+  "quantidade_sugerida": 380,
+  "metodo_quantidade": "simulação (menor Q com risco <= alvo)",
+  "risco_com_quantidade_sugerida": {
+   "Q": 380.0,
+   "risco_ruptura": 0.4534,
+   "risco_antes_chegada_pedido": 0.423,
+   "risco_apos_chegada_pedido": 0.0486,
+   "unidades_perdidas_media": 39.5252,
+   "nivel_atendimento_unidades": 0.95,
+   "estoque_medio": 240.2736,
+   "dias_ciclo_medio": 25.4716,
+   "n_simulacoes": 5000
+  },
+  "risco_com_quantidade_base": {
+   "Q": 240.0,
+   "risco_ruptura": 0.5184,
+   "risco_antes_chegada_pedido": 0.423,
+   "risco_apos_chegada_pedido": 0.1588,
+   "unidades_perdidas_media": 53.2069,
+   "nivel_atendimento_unidades": 0.9326,
+   "estoque_medio": 203.8633,
+   "dias_ciclo_medio": 25.4716,
+   "n_simulacoes": 5000
+  }
+ },
+ "custos": {
+  "custo_unitario_rs": 108.87,
+  "preco_venda_rs": 142.32,
+  "margem_unitaria_rs": 33.45,
+  "custo_pedido_rs": 90.0,
+  "taxa_manutencao_ano": 0.24,
+  "valor_pedido_base_rs": 26128.8,
+  "valor_pedido_atraso_rs": 41370.6,
+  "base": {
+   "manutencao_mensal_rs": 791.8,
+   "ruptura_esperada_rs": 175.79
+  },
+  "atraso_com_q_base": {
+   "manutencao_mensal_rs": 443.89,
+   "ruptura_esperada_rs": 2669.66
+  },
+  "atraso_com_q_ajustada": {
+   "manutencao_mensal_rs": 523.17,
+   "ruptura_esperada_rs": 1983.18
+  },
+  "quantidade_adicional_atraso": 140,
+  "manutencao_mensal_adicional_rs": 304.84,
+  "fonte": "M02, ed. 2.0, seção 5, p. 3"
+ },
+ "alerta_pedido_minimo": {
+  "alerta": false,
+  "pedido_minimo_fornecedor_rs": 1500.0,
+  "valor_item_rs": 26128.8,
+  "nota": "O mínimo vale para a soma dos itens do fornecedor no dia (M02, seção 4, p. 3)."
+ },
+ "escalonamento": {
+  "gerencia": true,
+  "regra": "risco com Q base no atraso (0.518) > 2 × 0.05 = 0.10",
+  "comparacao": {
+   "comprar_mais_agora": {
+    "quantidade": 380,
+    "risco": 0.4534,
+    "manutencao_mensal_adicional_rs": 304.84
+   },
+   "aceitar_risco": {
+    "quantidade": 240,
+    "risco": 0.5184,
+    "ruptura_esperada_rs": 2669.66
+   }
+  },
+  "fonte": "M02, ed. 2.0, seção 6, p. 3"
+ },
+ "limitacoes": [
+  "14 dias de ruptura na janela: a venda registrada subestima a demanda nesses dias (tratamento: imputar).",
+  "Entregas parciais futuras não são simuladas: cada pedido chega inteiro na data sorteada.",
+  "O calendário de feriados termina em 2026-10-12; feriados posteriores não são conhecidos."
+ ],
+ "fontes": {
+  "nivel_servico": "M02, ed. 2.0, seção 2, p. 2",
+  "momento_decisao": "M02, ed. 2.0, seção 1, p. 2",
+  "posicao_estoque": "M02, ed. 2.0, seção 3, p. 2-3",
+  "quantidade": "M02, ed. 2.0, seção 4, p. 3",
+  "custos": "M02, ed. 2.0, seção 5, p. 3",
+  "atraso": "M02, ed. 2.0, seção 6, p. 3",
+  "sazonalidade": "M02, ed. 2.0, seção 7, p. 4",
+  "prazo_efetivo": "M01, ed. 2.0, seção 2, p. 2-3",
+  "qualidade": "M03, ed. 2.0, seções 2 a 6 e 9, p. 2-3",
+  "calendario": "M03, ed. 2.0, seção 7, p. 3",
+  "limite_data": "M03, ed. 2.0, seção 8, p. 3"
+ }
+}

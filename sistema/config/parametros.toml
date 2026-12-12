@@ -1,0 +1,58 @@
+# Parâmetros do protótipo de reposição (versionado).
+# Os parâmetros da EMPRESA (nível de serviço por classe, ciclo, custos, prazo de
+# cancelamento) vêm de dados/politica.csv. Aqui ficam caminhos, padrões das
+# escolhas da equipe e limites técnicos. Toda consulta pode sobrescrever os
+# padrões de [decisao].
+
+[dados]
+pasta = "../dados"
+manuais = "../manuais"
+cache = "cache"
+tamanho_bloco = 20000          # linhas por bloco na leitura progressiva das vendas
+
+[regras]
+fracao_pedido_completo = 0.95   # M01, seção 2, p. 3
+hora_corte_ocorrencias = "08:00"  # M02, seção 1, p. 2
+
+[decisao]                       # padrões das escolhas da equipe
+atraso_dias = 7                 # dias corridos acrescentados ao prazo no cenário de atraso
+janela_dias = 182               # dias corridos de histórico de demanda (26 semanas)
+metodo_previsao = "auto"        # media | media_movel | ses | sazonal | dia_semana | ingenuo_semanal | auto
+horizonte_dias = 7              # dias corridos cobertos além do prazo (ciclo de revisão)
+tratamento_ruptura = "imputar"  # descartar | incluir | imputar
+metodo_estoque = "auto"         # normal | simulacao | auto
+n_simulacoes = 5000
+semente = 2026
+
+[prazo]
+janela_dias = 365               # pedidos completos considerados para o prazo efetivo
+minimo_observacoes = 8
+
+[demanda]
+limite_alto_giro = 5.0          # un/dia útil; abaixo disso usa distribuição de contagem
+minimo_dias_uteis = 40          # histórico mínimo para afirmar a demanda
+dispersao_binomial_negativa = 1.2
+
+[previsao]
+alfa_ses = 0.2
+semanas_media_movel = 4
+n_origens = 12                  # origens da validação por origem móvel
+passo_origens_dias = 7
+semanas_nivel_sazonal = 4
+dias_campanha_validade = 75     # por quanto tempo uma CAMPANHA_CLIENTE é considerada ativa
+
+[rag]
+top_k = 3
+limite_similaridade_local = 0.10
+limite_similaridade_gemini = 0.60
+tamanho_max_trecho = 1400
+
+[api]
+host = "127.0.0.1"
+porta = 8000
+timeout_s = 120
+
+[agente]
+modelo = "gemini-2.5-flash"
+modelo_embedding = "gemini-embedding-001"
+max_passos = 6

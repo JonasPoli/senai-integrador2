@@ -1,0 +1,46 @@
+{
+ "2026-08-31": {
+  "metodo": "sazonal",
+  "prev": 311.86,
+  "fator": 1.0002,
+  "posicao": 3674.0,
+  "saldo": 2084.0,
+  "Q": 3700,
+  "risco": 0.3208,
+  "piso": 0.3066,
+  "meta": false
+ },
+ "2026-09-07": {
+  "metodo": "sazonal",
+  "prev": 343.79,
+  "fator": 1.1247,
+  "posicao": 4367.0,
+  "saldo": 437.0,
+  "Q": 3730,
+  "risco": 0.5272,
+  "piso": 0.5152,
+  "meta": false
+ },
+ "2026-09-14": {
+  "metodo": "sazonal",
+  "prev": 408.62,
+  "fator": 1.3269,
+  "posicao": 4871.0,
+  "saldo": 171.0,
+  "Q": 4870,
+  "risco": 0.819,
+  "piso": 0.8084,
+  "meta": false
+ },
+ "2026-09-21": {
+  "metodo": "sazonal",
+  "prev": 444.79,
+  "fator": 1.4668,
+  "posicao": 4455.0,
+  "saldo": 3445.0,
+  "Q": 5970,
+  "risco": 0.5362,
+  "piso": 0.522,
+  "meta": false
+ }
+}

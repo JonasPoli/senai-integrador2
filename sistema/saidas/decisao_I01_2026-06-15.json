@@ -1,0 +1,340 @@
+{
+ "tipo": "decisao",
+ "parametros": {
+  "atraso_dias": 7,
+  "janela_dias": 182,
+  "metodo_previsao": "auto",
+  "horizonte_dias": 7,
+  "tratamento_ruptura": "imputar",
+  "metodo_estoque": "auto",
+  "n_simulacoes": 5000,
+  "semente": 2026,
+  "nivel_servico": 0.98,
+  "nivel_servico_politica": 0.98,
+  "item": "I01",
+  "data_revisao": "2026-06-15"
+ },
+ "item": {
+  "codigo": "I01",
+  "descricao": "Rolamento rígido de esferas 6205",
+  "classe": "A",
+  "fornecedor": "F1",
+  "lote_minimo": 1440.0,
+  "multiplo_embalagem": 10.0,
+  "custo_unitario_rs": 61.91
+ },
+ "informacao_usada_ate": "2026-06-14",
+ "historico_suficiente": true,
+ "qualidade": {
+  "periodo": {
+   "inicio": "2025-05-02",
+   "fim": "2026-06-14"
+  },
+  "linhas_lidas": 664662,
+  "arquivos_vendas": 18,
+  "geral": {
+   "duplicadas_removidas": 1979,
+   "devolucoes": 3410,
+   "linhas_cx_convertidas": 50052,
+   "saldos_negativos": 25,
+   "recebimentos_data_invalida": 8,
+   "pedidos_cancelados": 10
+  },
+  "item": {
+   "linhas": 89901,
+   "duplicadas_removidas": 240,
+   "devolucoes": 318,
+   "devolucoes_unidades": 1551.0,
+   "linhas_cx_convertidas": 0,
+   "saldos_negativos": 0,
+   "recebimentos_data_invalida": 0,
+   "pedidos_cancelados": [],
+   "dias_ruptura_janela": 0,
+   "inicio_janela": "2025-12-15"
+  },
+  "fonte": "M03, seção 9, p. 3"
+ },
+ "demanda": {
+  "janela": {
+   "inicio": "2025-12-15",
+   "fim": "2026-06-14",
+   "dias_uteis": 149,
+   "dias_usados": 149
+  },
+  "dias_ruptura_janela": 0,
+  "media_janela": 475.1946,
+  "desvio_janela": 148.6531,
+  "comparacao_tratamentos": {
+   "descartar": {
+    "dias": 149,
+    "media": 475.195,
+    "desvio": 148.653
+   },
+   "incluir": {
+    "dias": 149,
+    "media": 475.195,
+    "desvio": 148.653
+   },
+   "imputar": {
+    "dias": 149,
+    "media": 475.195,
+    "desvio": 148.653
+   }
+  },
+  "distribuicao": {
+   "media": 475.1946,
+   "desvio": 148.6531,
+   "n": 149,
+   "familia": "normal",
+   "assimetria": -0.001,
+   "shapiro_p": 0.0351,
+   "normal_adequada": true,
+   "motivo": "assimetria pequena: aproximação normal aceitável"
+  },
+  "metodo_previsao": "media",
+  "motivo_metodo": "menor MAE na validação por origem móvel (22,881 un/dia)",
+  "previsao_media_diaria": 475.1946,
+  "desvio_diario_usado": 148.6531,
+  "previsao_sem_sazonalidade": 475.1946,
+  "detalhe_previsao": {
+   "valor": 475.1946,
+   "valido": true
+  },
+  "fatores_dia_semana": {
+   "0": 1.2163,
+   "1": 1.146,
+   "2": 1.0948,
+   "3": 1.0659,
+   "4": 0.9735,
+   "5": 0.5204
+  },
+  "dias_uteis_previstos": 12,
+  "validacao_origem_movel": {
+   "dia_semana": {
+    "n_origens": 12,
+    "MAE": 24.4833,
+    "RMSE": 27.7347,
+    "MAPE_pct": 5.31,
+    "vies": -17.1593,
+    "cobertura_80": 1.0
+   },
+   "ingenuo_semanal": {
+    "n_origens": 12,
+    "MAE": 53.9444,
+    "RMSE": 66.6397,
+    "MAPE_pct": 11.28,
+    "vies": 20.125,
+    "cobertura_80": 0.583
+   },
+   "media": {
+    "n_origens": 12,
+    "MAE": 22.8807,
+    "RMSE": 26.78,
+    "MAPE_pct": 4.92,
+    "vies": -12.0421,
+    "cobertura_80": 1.0
+   },
+   "media_movel": {
+    "n_origens": 12,
+    "MAE": 29.8822,
+    "RMSE": 39.3246,
+    "MAPE_pct": 6.29,
+    "vies": -6.2889,
+    "cobertura_80": 0.833
+   },
+   "ses": {
+    "n_origens": 12,
+    "MAE": 41.5913,
+    "RMSE": 57.7563,
+    "MAPE_pct": 8.5,
+    "vies": 39.0363,
+    "cobertura_80": 0.75
+   }
+  }
+ },
+ "prazo": {
+  "fornecedor": "F1",
+  "prazo_prometido_dias": 5.0,
+  "n_observados": 557,
+  "media_corridos": 5.645,
+  "desvio_corridos": 0.944,
+  "media_uteis": 5.144,
+  "desvio_uteis": 0.585,
+  "p90_corridos": 7.0,
+  "maximo_corridos": 8.0,
+  "pct_no_prazo": 0.68,
+  "pedidos_parciais": 0,
+  "pedidos_em_aberto_fornecedor": 4
+ },
+ "posicao_estoque": {
+  "saldo_fisico": {
+   "saldo": 5666.0,
+   "data": "2026-06-14",
+   "reconstituido": false
+  },
+  "pedidos_em_aberto": [],
+  "pedidos_cancelados_desconsiderados": [],
+  "posicao": 5666.0,
+  "fonte": "M02, ed. 2.0, seção 3, p. 2-3"
+ },
+ "ocorrencias": [
+  {
+   "horario": "2025-09-01T08:00:00-03:00",
+   "tipo": "MIGRACAO_SISTEMA",
+   "fornecedor": "TODOS",
+   "item": "TODOS",
+   "descricao": "Migração do sistema de vendas concluída em 31/08/2025; a partir de 01/09/2025 todas as quantidades são registradas em unidades (UN)"
+  }
+ ],
+ "cenario_base": {
+  "atraso_dias": 0,
+  "prazo_medio_uteis": 5.144,
+  "prazo_desvio_uteis": 0.585,
+  "ciclo_uteis": 6,
+  "formula_normal": {
+   "dias_cobertura": 11.144,
+   "demanda_media_cobertura": 5295.392,
+   "desvio_cobertura": 568.877,
+   "z": 2.054,
+   "estoque_seguranca": 1168.331,
+   "estoque_necessario": 6463.723
+  },
+  "necessidade_liquida": 797.723,
+  "quantidade_formula": 1440,
+  "quantidade_simulacao": 1440,
+  "meta_atingivel": true,
+  "piso_risco": 0.0,
+  "criterio_busca": "risco_ruptura",
+  "quantidade_sugerida": 1440,
+  "metodo_quantidade": "simulação (menor Q com risco <= alvo)",
+  "risco_com_quantidade_sugerida": {
+   "Q": 1440.0,
+   "risco_ruptura": 0.0022,
+   "risco_antes_chegada_pedido": 0.0,
+   "risco_apos_chegada_pedido": 0.0022,
+   "unidades_perdidas_media": 0.495,
+   "nivel_atendimento_unidades": 0.9999,
+   "estoque_medio": 3320.19,
+   "dias_ciclo_medio": 12.6486,
+   "n_simulacoes": 5000
+  },
+  "risco_sem_pedido": {
+   "Q": 0.0,
+   "risco_ruptura": 0.4114,
+   "risco_antes_chegada_pedido": 0.0,
+   "risco_apos_chegada_pedido": 0.4114,
+   "unidades_perdidas_media": 162.4,
+   "nivel_atendimento_unidades": 0.9707,
+   "estoque_medio": 2547.9355,
+   "dias_ciclo_medio": 12.6486,
+   "n_simulacoes": 5000
+  }
+ },
+ "cenario_atraso": {
+  "atraso_dias": 7,
+  "prazo_medio_uteis": 10.986,
+  "prazo_desvio_uteis": 0.722,
+  "ciclo_uteis": 6,
+  "formula_normal": {
+   "dias_cobertura": 16.986,
+   "demanda_media_cobertura": 8071.484,
+   "desvio_cobertura": 702.194,
+   "z": 2.054,
+   "estoque_seguranca": 1442.13,
+   "estoque_necessario": 9513.614
+  },
+  "necessidade_liquida": 3847.614,
+  "quantidade_formula": 3850,
+  "quantidade_simulacao": 3570,
+  "meta_atingivel": false,
+  "piso_risco": 0.4136,
+  "criterio_busca": "risco_apos_chegada_pedido",
+  "quantidade_sugerida": 3570,
+  "metodo_quantidade": "simulação (menor Q com risco <= alvo)",
+  "risco_com_quantidade_sugerida": {
+   "Q": 3570.0,
+   "risco_ruptura": 0.4194,
+   "risco_antes_chegada_pedido": 0.4136,
+   "risco_apos_chegada_pedido": 0.019,
+   "unidades_perdidas_media": 176.2073,
+   "nivel_atendimento_unidades": 0.9791,
+   "estoque_medio": 2432.7569,
+   "dias_ciclo_medio": 19.6486,
+   "n_simulacoes": 5000
+  },
+  "risco_com_quantidade_base": {
+   "Q": 1440.0,
+   "risco_ruptura": 0.979,
+   "risco_antes_chegada_pedido": 0.4136,
+   "risco_apos_chegada_pedido": 0.9786,
+   "unidades_perdidas_media": 1320.789,
+   "nivel_atendimento_unidades": 0.8432,
+   "estoque_medio": 1815.4041,
+   "dias_ciclo_medio": 19.6486,
+   "n_simulacoes": 5000
+  }
+ },
+ "custos": {
+  "custo_unitario_rs": 61.91,
+  "preco_venda_rs": 83.22,
+  "margem_unitaria_rs": 21.31,
+  "custo_pedido_rs": 90.0,
+  "taxa_manutencao_ano": 0.24,
+  "valor_pedido_base_rs": 89150.4,
+  "valor_pedido_atraso_rs": 221018.7,
+  "base": {
+   "manutencao_mensal_rs": 4111.06,
+   "ruptura_esperada_rs": 15.82
+  },
+  "atraso_com_q_base": {
+   "manutencao_mensal_rs": 2247.83,
+   "ruptura_esperada_rs": 42219.02
+  },
+  "atraso_com_q_ajustada": {
+   "manutencao_mensal_rs": 3012.24,
+   "ruptura_esperada_rs": 5632.47
+  },
+  "quantidade_adicional_atraso": 2130,
+  "manutencao_mensal_adicional_rs": 2637.37,
+  "fonte": "M02, ed. 2.0, seção 5, p. 3"
+ },
+ "alerta_pedido_minimo": {
+  "alerta": false,
+  "pedido_minimo_fornecedor_rs": 800.0,
+  "valor_item_rs": 89150.4,
+  "nota": "O mínimo vale para a soma dos itens do fornecedor no dia (M02, seção 4, p. 3)."
+ },
+ "escalonamento": {
+  "gerencia": true,
+  "regra": "risco com Q base no atraso (0.979) > 2 × 0.02 = 0.04",
+  "comparacao": {
+   "comprar_mais_agora": {
+    "quantidade": 3570,
+    "risco": 0.4194,
+    "manutencao_mensal_adicional_rs": 2637.37
+   },
+   "aceitar_risco": {
+    "quantidade": 1440,
+    "risco": 0.979,
+    "ruptura_esperada_rs": 42219.02
+   }
+  },
+  "fonte": "M02, ed. 2.0, seção 6, p. 3"
+ },
+ "limitacoes": [
+  "Entregas parciais futuras não são simuladas: cada pedido chega inteiro na data sorteada."
+ ],
+ "fontes": {
+  "nivel_servico": "M02, ed. 2.0, seção 2, p. 2",
+  "momento_decisao": "M02, ed. 2.0, seção 1, p. 2",
+  "posicao_estoque": "M02, ed. 2.0, seção 3, p. 2-3",
+  "quantidade": "M02, ed. 2.0, seção 4, p. 3",
+  "custos": "M02, ed. 2.0, seção 5, p. 3",
+  "atraso": "M02, ed. 2.0, seção 6, p. 3",
+  "sazonalidade": "M02, ed. 2.0, seção 7, p. 4",
+  "prazo_efetivo": "M01, ed. 2.0, seção 2, p. 2-3",
+  "qualidade": "M03, ed. 2.0, seções 2 a 6 e 9, p. 2-3",
+  "calendario": "M03, ed. 2.0, seção 7, p. 3",
+  "limite_data": "M03, ed. 2.0, seção 8, p. 3"
+ }
+}

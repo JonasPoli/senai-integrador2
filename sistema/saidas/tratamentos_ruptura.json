@@ -1,0 +1,134 @@
+{
+ "incluir": {
+  "atraso_dias": 0,
+  "prazo_medio_uteis": 9.9,
+  "prazo_desvio_uteis": 3.467,
+  "ciclo_uteis": 6,
+  "formula_normal": {
+   "dias_cobertura": 15.9,
+   "demanda_media_cobertura": 540.627,
+   "desvio_cobertura": 138.018,
+   "z": 1.645,
+   "estoque_seguranca": 227.019,
+   "estoque_necessario": 767.647
+  },
+  "necessidade_liquida": 106.647,
+  "quantidade_formula": 115,
+  "quantidade_simulacao": 160,
+  "meta_atingivel": true,
+  "piso_risco": 0.0186,
+  "criterio_busca": "risco_ruptura",
+  "quantidade_sugerida": 160,
+  "metodo_quantidade": "simulação (menor Q com risco <= alvo)",
+  "risco_com_quantidade_sugerida": {
+   "Q": 160.0,
+   "risco_ruptura": 0.05,
+   "risco_antes_chegada_pedido": 0.0186,
+   "risco_apos_chegada_pedido": 0.0332,
+   "unidades_perdidas_media": 3.5223,
+   "nivel_atendimento_unidades": 0.9933,
+   "estoque_medio": 360.7041,
+   "dias_ciclo_medio": 18.4716,
+   "n_simulacoes": 5000
+  },
+  "risco_sem_pedido": {
+   "Q": 0.0,
+   "risco_ruptura": 0.1836,
+   "risco_antes_chegada_pedido": 0.0186,
+   "risco_apos_chegada_pedido": 0.1716,
+   "unidades_perdidas_media": 17.922,
+   "nivel_atendimento_unidades": 0.9657,
+   "estoque_medio": 303.4752,
+   "dias_ciclo_medio": 18.4716,
+   "n_simulacoes": 5000
+  }
+ },
+ "descartar": {
+  "atraso_dias": 0,
+  "prazo_medio_uteis": 9.9,
+  "prazo_desvio_uteis": 3.467,
+  "ciclo_uteis": 6,
+  "formula_normal": {
+   "dias_cobertura": 15.9,
+   "demanda_media_cobertura": 591.196,
+   "desvio_cobertura": 142.528,
+   "z": 1.645,
+   "estoque_seguranca": 234.438,
+   "estoque_necessario": 825.633
+  },
+  "necessidade_liquida": 164.633,
+  "quantidade_formula": 165,
+  "quantidade_simulacao": 240,
+  "meta_atingivel": true,
+  "piso_risco": 0.0286,
+  "criterio_busca": "risco_ruptura",
+  "quantidade_sugerida": 240,
+  "metodo_quantidade": "simulação (menor Q com risco <= alvo)",
+  "risco_com_quantidade_sugerida": {
+   "Q": 240.0,
+   "risco_ruptura": 0.0498,
+   "risco_antes_chegada_pedido": 0.0286,
+   "risco_apos_chegada_pedido": 0.023,
+   "unidades_perdidas_media": 3.5553,
+   "nivel_atendimento_unidades": 0.9938,
+   "estoque_medio": 363.9046,
+   "dias_ciclo_medio": 18.4716,
+   "n_simulacoes": 5000
+  },
+  "risco_sem_pedido": {
+   "Q": 0.0,
+   "risco_ruptura": 0.2588,
+   "risco_antes_chegada_pedido": 0.0286,
+   "risco_apos_chegada_pedido": 0.2416,
+   "unidades_perdidas_media": 29.5948,
+   "nivel_atendimento_unidades": 0.948,
+   "estoque_medio": 278.7821,
+   "dias_ciclo_medio": 18.4716,
+   "n_simulacoes": 5000
+  }
+ },
+ "imputar": {
+  "atraso_dias": 0,
+  "prazo_medio_uteis": 9.9,
+  "prazo_desvio_uteis": 3.467,
+  "ciclo_uteis": 6,
+  "formula_normal": {
+   "dias_cobertura": 15.9,
+   "demanda_media_cobertura": 591.751,
+   "desvio_cobertura": 142.034,
+   "z": 1.645,
+   "estoque_seguranca": 233.625,
+   "estoque_necessario": 825.376
+  },
+  "necessidade_liquida": 164.376,
+  "quantidade_formula": 165,
+  "quantidade_simulacao": 240,
+  "meta_atingivel": true,
+  "piso_risco": 0.0286,
+  "criterio_busca": "risco_ruptura",
+  "quantidade_sugerida": 240,
+  "metodo_quantidade": "simulação (menor Q com risco <= alvo)",
+  "risco_com_quantidade_sugerida": {
+   "Q": 240.0,
+   "risco_ruptura": 0.0494,
+   "risco_antes_chegada_pedido": 0.0286,
+   "risco_apos_chegada_pedido": 0.0226,
+   "unidades_perdidas_media": 3.5035,
+   "nivel_atendimento_unidades": 0.9938,
+   "estoque_medio": 363.6453,
+   "dias_ciclo_medio": 18.4716,
+   "n_simulacoes": 5000
+  },
+  "risco_sem_pedido": {
+   "Q": 0.0,
+   "risco_ruptura": 0.2582,
+   "risco_antes_chegada_pedido": 0.0286,
+   "risco_apos_chegada_pedido": 0.2408,
+   "unidades_perdidas_media": 29.564,
+   "nivel_atendimento_unidades": 0.9481,
+   "estoque_medio": 278.5097,
+   "dias_ciclo_medio": 18.4716,
+   "n_simulacoes": 5000
+  }
+ }
+}

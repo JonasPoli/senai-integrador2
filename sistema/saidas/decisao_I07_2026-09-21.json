@@ -1,0 +1,397 @@
+{
+ "tipo": "decisao",
+ "parametros": {
+  "atraso_dias": 7,
+  "janela_dias": 182,
+  "metodo_previsao": "auto",
+  "horizonte_dias": 7,
+  "tratamento_ruptura": "imputar",
+  "metodo_estoque": "auto",
+  "n_simulacoes": 5000,
+  "semente": 2026,
+  "nivel_servico": 0.98,
+  "nivel_servico_politica": 0.98,
+  "item": "I07",
+  "data_revisao": "2026-09-21"
+ },
+ "item": {
+  "codigo": "I07",
+  "descricao": "Kit de vedação e juntas para paradas programadas",
+  "classe": "A",
+  "fornecedor": "F2",
+  "lote_minimo": 930.0,
+  "multiplo_embalagem": 10.0,
+  "custo_unitario_rs": 42.71
+ },
+ "informacao_usada_ate": "2026-09-20",
+ "historico_suficiente": true,
+ "qualidade": {
+  "periodo": {
+   "inicio": "2025-05-02",
+   "fim": "2026-09-20"
+  },
+  "linhas_lidas": 822860,
+  "arquivos_vendas": 18,
+  "geral": {
+   "duplicadas_removidas": 2444,
+   "devolucoes": 4241,
+   "linhas_cx_convertidas": 50052,
+   "saldos_negativos": 27,
+   "recebimentos_data_invalida": 8,
+   "pedidos_cancelados": 11
+  },
+  "item": {
+   "linhas": 72918,
+   "duplicadas_removidas": 211,
+   "devolucoes": 352,
+   "devolucoes_unidades": 1291.0,
+   "linhas_cx_convertidas": 0,
+   "saldos_negativos": 3,
+   "recebimentos_data_invalida": 1,
+   "pedidos_cancelados": [
+    "PC001503"
+   ],
+   "dias_ruptura_janela": 8,
+   "inicio_janela": "2026-03-23"
+  },
+  "fonte": "M03, seção 9, p. 3"
+ },
+ "demanda": {
+  "janela": {
+   "inicio": "2026-03-23",
+   "fim": "2026-09-20",
+   "dias_uteis": 151,
+   "dias_usados": 151
+  },
+  "dias_ruptura_janela": 8,
+  "media_janela": 308.4361,
+  "desvio_janela": 95.121,
+  "comparacao_tratamentos": {
+   "descartar": {
+    "dias": 143,
+    "media": 307.874,
+    "desvio": 96.139
+   },
+   "incluir": {
+    "dias": 151,
+    "media": 293.219,
+    "desvio": 113.009
+   },
+   "imputar": {
+    "dias": 151,
+    "media": 308.667,
+    "desvio": 95.114
+   }
+  },
+  "distribuicao": {
+   "media": 308.4361,
+   "desvio": 95.121,
+   "n": 151,
+   "familia": "normal",
+   "assimetria": -0.452,
+   "shapiro_p": 0.0004,
+   "normal_adequada": true,
+   "motivo": "assimetria pequena: aproximação normal aceitável"
+  },
+  "metodo_previsao": "sazonal",
+  "motivo_metodo": "ocorrência CAMPANHA_CLIENTE ativa e um ano de histórico (M02, seção 7, p. 4)",
+  "previsao_media_diaria": 444.7902,
+  "desvio_diario_usado": 137.1723,
+  "previsao_sem_sazonalidade": 308.4361,
+  "detalhe_previsao": {
+   "valor": 444.7902,
+   "valido": true,
+   "fator_sazonal": 1.4668,
+   "nivel_recente": 303.23,
+   "periodo_ano_anterior": [
+    "2025-09-22",
+    "2025-10-10"
+   ]
+  },
+  "fatores_dia_semana": {
+   "0": 1.1964,
+   "1": 1.1389,
+   "2": 1.0768,
+   "3": 1.0807,
+   "4": 1.0499,
+   "5": 0.4855
+  },
+  "dias_uteis_previstos": 17,
+  "validacao_origem_movel": {
+   "dia_semana": {
+    "n_origens": 12,
+    "MAE": 9.0118,
+    "RMSE": 10.8948,
+    "MAPE_pct": 2.79,
+    "vies": 3.8406,
+    "cobertura_80": 1.0
+   },
+   "ingenuo_semanal": {
+    "n_origens": 12,
+    "MAE": 18.4202,
+    "RMSE": 22.9443,
+    "MAPE_pct": 5.77,
+    "vies": -3.1457,
+    "cobertura_80": 0.75
+   },
+   "media": {
+    "n_origens": 12,
+    "MAE": 16.0685,
+    "RMSE": 18.2022,
+    "MAPE_pct": 4.95,
+    "vies": 11.8764,
+    "cobertura_80": 0.917
+   },
+   "media_movel": {
+    "n_origens": 12,
+    "MAE": 14.7189,
+    "RMSE": 19.1708,
+    "MAPE_pct": 4.53,
+    "vies": 7.429,
+    "cobertura_80": 0.917
+   },
+   "sazonal": {
+    "n_origens": 12,
+    "MAE": 30.8983,
+    "RMSE": 35.5027,
+    "MAPE_pct": 9.61,
+    "vies": -9.9714,
+    "cobertura_80": 0.5
+   },
+   "ses": {
+    "n_origens": 12,
+    "MAE": 34.6533,
+    "RMSE": 37.7379,
+    "MAPE_pct": 10.68,
+    "vies": 31.4142,
+    "cobertura_80": 0.417
+   }
+  }
+ },
+ "prazo": {
+  "fornecedor": "F2",
+  "prazo_prometido_dias": 8.0,
+  "n_observados": 630,
+  "media_corridos": 11.644,
+  "desvio_corridos": 4.12,
+  "media_uteis": 9.983,
+  "desvio_uteis": 3.509,
+  "p90_corridos": 18.0,
+  "maximo_corridos": 39.0,
+  "pct_no_prazo": 0.243,
+  "pedidos_parciais": 155,
+  "pedidos_em_aberto_fornecedor": 16
+ },
+ "posicao_estoque": {
+  "saldo_fisico": {
+   "saldo": 3445.0,
+   "data": "2026-09-20",
+   "reconstituido": false
+  },
+  "pedidos_em_aberto": [
+   {
+    "pedido": "PC002324",
+    "data_pedido": "2026-09-14",
+    "data_prometida": "2026-09-22",
+    "quantidade_pedida": 1010.0,
+    "recebido": 0.0,
+    "a_receber": 1010.0,
+    "dias_em_aberto": 7,
+    "dias_vencido": -1,
+    "atrasado": false,
+    "entrega_anunciada": null,
+    "chegada_minima_offset": null
+   }
+  ],
+  "pedidos_cancelados_desconsiderados": [
+   "PC001503"
+  ],
+  "posicao": 4455.0,
+  "fonte": "M02, ed. 2.0, seção 3, p. 2-3"
+ },
+ "ocorrencias": [
+  {
+   "horario": "2025-08-25T09:00:00-03:00",
+   "tipo": "CAMPANHA_CLIENTE",
+   "fornecedor": "TODOS",
+   "item": "I07",
+   "descricao": "Grandes clientes divulgam o calendário de paradas programadas de setembro e outubro de 2025"
+  },
+  {
+   "horario": "2025-09-01T08:00:00-03:00",
+   "tipo": "MIGRACAO_SISTEMA",
+   "fornecedor": "TODOS",
+   "item": "TODOS",
+   "descricao": "Migração do sistema de vendas concluída em 31/08/2025; a partir de 01/09/2025 todas as quantidades são registradas em unidades (UN)"
+  },
+  {
+   "horario": "2026-03-02T08:00:00-03:00",
+   "tipo": "PRAZO_PROMETIDO",
+   "fornecedor": "F2",
+   "item": "TODOS",
+   "descricao": "Industrial Sul reitera o prazo prometido de 8 dias corridos e informa que as entregas parciais continuam permitidas"
+  },
+  {
+   "horario": "2026-08-24T09:00:00-03:00",
+   "tipo": "CAMPANHA_CLIENTE",
+   "fornecedor": "TODOS",
+   "item": "I07",
+   "descricao": "Grandes clientes divulgam o calendário de paradas programadas de setembro e outubro"
+  }
+ ],
+ "cenario_base": {
+  "atraso_dias": 0,
+  "prazo_medio_uteis": 9.983,
+  "prazo_desvio_uteis": 3.509,
+  "ciclo_uteis": 6,
+  "formula_normal": {
+   "dias_cobertura": 15.983,
+   "demanda_media_cobertura": 7108.877,
+   "desvio_cobertura": 1654.295,
+   "z": 2.054,
+   "estoque_seguranca": 3397.507,
+   "estoque_necessario": 10506.384
+  },
+  "necessidade_liquida": 6051.384,
+  "quantidade_formula": 6060,
+  "quantidade_simulacao": 5970,
+  "meta_atingivel": false,
+  "piso_risco": 0.522,
+  "criterio_busca": "risco_apos_chegada_pedido",
+  "quantidade_sugerida": 5970,
+  "metodo_quantidade": "simulação (menor Q com risco <= alvo)",
+  "risco_com_quantidade_sugerida": {
+   "Q": 5970.0,
+   "risco_ruptura": 0.5362,
+   "risco_antes_chegada_pedido": 0.522,
+   "risco_apos_chegada_pedido": 0.02,
+   "unidades_perdidas_media": 724.8397,
+   "nivel_atendimento_unidades": 0.9005,
+   "estoque_medio": 2609.1031,
+   "dias_ciclo_medio": 18.63,
+   "n_simulacoes": 5000
+  },
+  "risco_sem_pedido": {
+   "Q": 0.0,
+   "risco_ruptura": 0.9986,
+   "risco_antes_chegada_pedido": 0.522,
+   "risco_apos_chegada_pedido": 0.862,
+   "unidades_perdidas_media": 2846.3718,
+   "nivel_atendimento_unidades": 0.6093,
+   "estoque_medio": 934.0768,
+   "dias_ciclo_medio": 18.63,
+   "n_simulacoes": 5000
+  }
+ },
+ "cenario_atraso": {
+  "atraso_dias": 7,
+  "prazo_medio_uteis": 15.789,
+  "prazo_desvio_uteis": 3.541,
+  "ciclo_uteis": 6,
+  "formula_normal": {
+   "dias_cobertura": 21.789,
+   "demanda_media_cobertura": 9691.484,
+   "desvio_cobertura": 1700.005,
+   "z": 2.054,
+   "estoque_seguranca": 3491.383,
+   "estoque_necessario": 13182.867
+  },
+  "necessidade_liquida": 8727.867,
+  "quantidade_formula": 8730,
+  "quantidade_simulacao": 6730,
+  "meta_atingivel": false,
+  "piso_risco": 0.999,
+  "criterio_busca": "risco_apos_chegada_pedido",
+  "quantidade_sugerida": 6730,
+  "metodo_quantidade": "simulação (menor Q com risco <= alvo)",
+  "risco_com_quantidade_sugerida": {
+   "Q": 6730.0,
+   "risco_ruptura": 0.999,
+   "risco_antes_chegada_pedido": 0.999,
+   "risco_apos_chegada_pedido": 0.0198,
+   "unidades_perdidas_media": 2889.9459,
+   "nivel_atendimento_unidades": 0.6983,
+   "estoque_medio": 1833.8514,
+   "dias_ciclo_medio": 25.63,
+   "n_simulacoes": 5000
+  },
+  "risco_com_quantidade_base": {
+   "Q": 5970.0,
+   "risco_ruptura": 0.999,
+   "risco_antes_chegada_pedido": 0.999,
+   "risco_apos_chegada_pedido": 0.0418,
+   "unidades_perdidas_media": 2912.2222,
+   "nivel_atendimento_unidades": 0.696,
+   "estoque_medio": 1630.2017,
+   "dias_ciclo_medio": 25.63,
+   "n_simulacoes": 5000
+  }
+ },
+ "custos": {
+  "custo_unitario_rs": 42.71,
+  "preco_venda_rs": 58.42,
+  "margem_unitaria_rs": 15.71,
+  "custo_pedido_rs": 90.0,
+  "taxa_manutencao_ano": 0.24,
+  "valor_pedido_base_rs": 254978.7,
+  "valor_pedido_atraso_rs": 287438.3,
+  "base": {
+   "manutencao_mensal_rs": 2228.7,
+   "ruptura_esperada_rs": 17080.85
+  },
+  "atraso_com_q_base": {
+   "manutencao_mensal_rs": 1392.52,
+   "ruptura_esperada_rs": 68626.52
+  },
+  "atraso_com_q_ajustada": {
+   "manutencao_mensal_rs": 1566.48,
+   "ruptura_esperada_rs": 68101.58
+  },
+  "quantidade_adicional_atraso": 760,
+  "manutencao_mensal_adicional_rs": 649.19,
+  "fonte": "M02, ed. 2.0, seção 5, p. 3"
+ },
+ "alerta_pedido_minimo": {
+  "alerta": false,
+  "pedido_minimo_fornecedor_rs": 1500.0,
+  "valor_item_rs": 254978.7,
+  "nota": "O mínimo vale para a soma dos itens do fornecedor no dia (M02, seção 4, p. 3)."
+ },
+ "escalonamento": {
+  "gerencia": true,
+  "regra": "risco com Q base no atraso (0.999) > 2 × 0.02 = 0.04",
+  "comparacao": {
+   "comprar_mais_agora": {
+    "quantidade": 6730,
+    "risco": 0.999,
+    "manutencao_mensal_adicional_rs": 649.19
+   },
+   "aceitar_risco": {
+    "quantidade": 5970,
+    "risco": 0.999,
+    "ruptura_esperada_rs": 68626.52
+   }
+  },
+  "fonte": "M02, ed. 2.0, seção 6, p. 3"
+ },
+ "limitacoes": [
+  "8 dias de ruptura na janela: a venda registrada subestima a demanda nesses dias (tratamento: imputar).",
+  "Há campanha de clientes ativa: a demanda do período coberto pode diferir do histórico recente.",
+  "Mesmo com quantidade muito grande o risco no ciclo não cai abaixo de 52,2%: a ruptura tende a ocorrer antes da chegada do pedido e não depende da quantidade. A quantidade foi dimensionada para o período após a chegada; antecipar a entrega exige decisão da gerência.",
+  "Entregas parciais futuras não são simuladas: cada pedido chega inteiro na data sorteada.",
+  "O calendário de feriados termina em 2026-10-12; feriados posteriores não são conhecidos."
+ ],
+ "fontes": {
+  "nivel_servico": "M02, ed. 2.0, seção 2, p. 2",
+  "momento_decisao": "M02, ed. 2.0, seção 1, p. 2",
+  "posicao_estoque": "M02, ed. 2.0, seção 3, p. 2-3",
+  "quantidade": "M02, ed. 2.0, seção 4, p. 3",
+  "custos": "M02, ed. 2.0, seção 5, p. 3",
+  "atraso": "M02, ed. 2.0, seção 6, p. 3",
+  "sazonalidade": "M02, ed. 2.0, seção 7, p. 4",
+  "prazo_efetivo": "M01, ed. 2.0, seção 2, p. 2-3",
+  "qualidade": "M03, ed. 2.0, seções 2 a 6 e 9, p. 2-3",
+  "calendario": "M03, ed. 2.0, seção 7, p. 3",
+  "limite_data": "M03, ed. 2.0, seção 8, p. 3"
+ }
+}

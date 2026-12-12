@@ -1,0 +1,637 @@
+{
+ "tipo": "comparacao_previsao",
+ "item": "I33",
+ "data_revisao": "2026-09-14",
+ "janela_dias": 182,
+ "tratamento_ruptura": "imputar",
+ "metricas": {
+  "dia_semana": {
+   "n_origens": 12,
+   "MAE": 0.1135,
+   "RMSE": 0.127,
+   "MAPE_pct": 89.77,
+   "vies": -0.0346,
+   "cobertura_80": 0.75
+  },
+  "ingenuo_semanal": {
+   "n_origens": 12,
+   "MAE": 0.2614,
+   "RMSE": 0.3439,
+   "MAPE_pct": 196.05,
+   "vies": 0.0341,
+   "cobertura_80": 0.333
+  },
+  "media": {
+   "n_origens": 12,
+   "MAE": 0.1164,
+   "RMSE": 0.1311,
+   "MAPE_pct": 93.25,
+   "vies": -0.0427,
+   "cobertura_80": 0.833
+  },
+  "media_movel": {
+   "n_origens": 12,
+   "MAE": 0.1614,
+   "RMSE": 0.174,
+   "MAPE_pct": 102.77,
+   "vies": -0.0243,
+   "cobertura_80": 0.5
+  },
+  "sazonal": {
+   "n_origens": 12,
+   "MAE": 0.1921,
+   "RMSE": 0.274,
+   "MAPE_pct": 196.39,
+   "vies": -0.07,
+   "cobertura_80": 0.583
+  },
+  "ses": {
+   "n_origens": 12,
+   "MAE": 0.2731,
+   "RMSE": 0.405,
+   "MAPE_pct": 198.93,
+   "vies": -0.0427,
+   "cobertura_80": 0.417
+  }
+ },
+ "origens": [
+  {
+   "origem": "2026-08-17",
+   "metodo": "media",
+   "previsto": 0.2541,
+   "real": 0.3182,
+   "erro": 0.064,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-08-17",
+   "metodo": "media_movel",
+   "previsto": 0.1042,
+   "real": 0.3182,
+   "erro": 0.214,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-08-17",
+   "metodo": "ses",
+   "previsto": 0.086,
+   "real": 0.3182,
+   "erro": 0.2322,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-08-17",
+   "metodo": "dia_semana",
+   "previsto": 0.248,
+   "real": 0.3182,
+   "erro": 0.0701,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-08-17",
+   "metodo": "ingenuo_semanal",
+   "previsto": 0.1364,
+   "real": 0.3182,
+   "erro": 0.1818,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-08-17",
+   "metodo": "sazonal",
+   "previsto": 0.1087,
+   "real": 0.3182,
+   "erro": 0.2095,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-08-10",
+   "metodo": "media",
+   "previsto": 0.2541,
+   "real": 0.2727,
+   "erro": 0.0186,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-08-10",
+   "metodo": "media_movel",
+   "previsto": 0.3542,
+   "real": 0.2727,
+   "erro": -0.0814,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-08-10",
+   "metodo": "ses",
+   "previsto": 0.078,
+   "real": 0.2727,
+   "erro": 0.1947,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-08-10",
+   "metodo": "dia_semana",
+   "previsto": 0.2408,
+   "real": 0.2727,
+   "erro": 0.0319,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-08-10",
+   "metodo": "ingenuo_semanal",
+   "previsto": 0.0,
+   "real": 0.2727,
+   "erro": 0.2727,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-08-10",
+   "metodo": "sazonal",
+   "previsto": 0.2318,
+   "real": 0.2727,
+   "erro": 0.0409,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-08-03",
+   "metodo": "media",
+   "previsto": 0.274,
+   "real": 0.1818,
+   "erro": -0.0922,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-08-03",
+   "metodo": "media_movel",
+   "previsto": 0.3958,
+   "real": 0.1818,
+   "erro": -0.214,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-08-03",
+   "metodo": "ses",
+   "previsto": 0.2976,
+   "real": 0.1818,
+   "erro": -0.1157,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-08-03",
+   "metodo": "dia_semana",
+   "previsto": 0.263,
+   "real": 0.1818,
+   "erro": -0.0811,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-08-03",
+   "metodo": "ingenuo_semanal",
+   "previsto": 0.25,
+   "real": 0.1818,
+   "erro": -0.0682,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-08-03",
+   "metodo": "sazonal",
+   "previsto": 0.2591,
+   "real": 0.1818,
+   "erro": -0.0773,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-07-27",
+   "metodo": "media",
+   "previsto": 0.2839,
+   "real": 0.2045,
+   "erro": -0.0794,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-07-27",
+   "metodo": "media_movel",
+   "previsto": 0.3333,
+   "real": 0.2045,
+   "erro": -0.1288,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-07-27",
+   "metodo": "ses",
+   "previsto": 0.3417,
+   "real": 0.2045,
+   "erro": -0.1371,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-07-27",
+   "metodo": "dia_semana",
+   "previsto": 0.2725,
+   "real": 0.2045,
+   "erro": -0.068,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-07-27",
+   "metodo": "ingenuo_semanal",
+   "previsto": 0.0,
+   "real": 0.2045,
+   "erro": 0.2045,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-07-27",
+   "metodo": "sazonal",
+   "previsto": 0.3636,
+   "real": 0.2045,
+   "erro": -0.1591,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-07-20",
+   "metodo": "media",
+   "previsto": 0.2839,
+   "real": 0.1136,
+   "erro": -0.1703,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-07-20",
+   "metodo": "media_movel",
+   "previsto": 0.3333,
+   "real": 0.1136,
+   "erro": -0.2197,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-07-20",
+   "metodo": "ses",
+   "previsto": 1.3033,
+   "real": 0.1136,
+   "erro": -1.1897,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-07-20",
+   "metodo": "dia_semana",
+   "previsto": 0.2725,
+   "real": 0.1136,
+   "erro": -0.1589,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-07-20",
+   "metodo": "ingenuo_semanal",
+   "previsto": 0.9545,
+   "real": 0.1136,
+   "erro": -0.8409,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-07-20",
+   "metodo": "sazonal",
+   "previsto": 0.2078,
+   "real": 0.1136,
+   "erro": -0.0942,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-07-13",
+   "metodo": "media",
+   "previsto": 0.2494,
+   "real": 0.3864,
+   "erro": 0.137,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-07-13",
+   "metodo": "media_movel",
+   "previsto": 0.1667,
+   "real": 0.3864,
+   "erro": 0.2197,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-07-13",
+   "metodo": "ses",
+   "previsto": 0.089,
+   "real": 0.3864,
+   "erro": 0.2974,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-07-13",
+   "metodo": "dia_semana",
+   "previsto": 0.2464,
+   "real": 0.3864,
+   "erro": 0.14,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-07-13",
+   "metodo": "ingenuo_semanal",
+   "previsto": 0.1818,
+   "real": 0.3864,
+   "erro": 0.2045,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-07-13",
+   "metodo": "sazonal",
+   "previsto": 0.1742,
+   "real": 0.3864,
+   "erro": 0.2121,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-07-06",
+   "metodo": "media",
+   "previsto": 0.2574,
+   "real": 0.4091,
+   "erro": 0.1517,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-07-06",
+   "metodo": "media_movel",
+   "previsto": 0.1667,
+   "real": 0.4091,
+   "erro": 0.2424,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-07-06",
+   "metodo": "ses",
+   "previsto": 0.0269,
+   "real": 0.4091,
+   "erro": 0.3822,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-07-06",
+   "metodo": "dia_semana",
+   "previsto": 0.2527,
+   "real": 0.4091,
+   "erro": 0.1564,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-07-06",
+   "metodo": "ingenuo_semanal",
+   "previsto": 0.0,
+   "real": 0.4091,
+   "erro": 0.4091,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-07-06",
+   "metodo": "sazonal",
+   "previsto": 0.1394,
+   "real": 0.4091,
+   "erro": 0.2697,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-06-29",
+   "metodo": "media",
+   "previsto": 0.2924,
+   "real": 0.3636,
+   "erro": 0.0712,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-06-29",
+   "metodo": "media_movel",
+   "previsto": 0.2174,
+   "real": 0.3636,
+   "erro": 0.1462,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-06-29",
+   "metodo": "ses",
+   "previsto": 0.1026,
+   "real": 0.3636,
+   "erro": 0.2611,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-06-29",
+   "metodo": "dia_semana",
+   "previsto": 0.2885,
+   "real": 0.3636,
+   "erro": 0.0752,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-06-29",
+   "metodo": "ingenuo_semanal",
+   "previsto": 0.0,
+   "real": 0.3636,
+   "erro": 0.3636,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-06-29",
+   "metodo": "sazonal",
+   "previsto": 0.3788,
+   "real": 0.3636,
+   "erro": -0.0152,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-06-22",
+   "metodo": "media",
+   "previsto": 0.3078,
+   "real": 0.0455,
+   "erro": -0.2623,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-06-22",
+   "metodo": "media_movel",
+   "previsto": 0.2609,
+   "real": 0.0455,
+   "erro": -0.2154,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-06-22",
+   "metodo": "ses",
+   "previsto": 0.3913,
+   "real": 0.0455,
+   "erro": -0.3459,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-06-22",
+   "metodo": "dia_semana",
+   "previsto": 0.3002,
+   "real": 0.0455,
+   "erro": -0.2548,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-06-22",
+   "metodo": "ingenuo_semanal",
+   "previsto": 0.5,
+   "real": 0.0455,
+   "erro": -0.4545,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-06-22",
+   "metodo": "sazonal",
+   "previsto": 0.8182,
+   "real": 0.0455,
+   "erro": -0.7727,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-06-15",
+   "metodo": "media",
+   "previsto": 0.3145,
+   "real": 0.1818,
+   "erro": -0.1327,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-06-15",
+   "metodo": "media_movel",
+   "previsto": 0.2283,
+   "real": 0.1818,
+   "erro": -0.0464,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-06-15",
+   "metodo": "ses",
+   "previsto": 0.1673,
+   "real": 0.1818,
+   "erro": 0.0145,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-06-15",
+   "metodo": "dia_semana",
+   "previsto": 0.3041,
+   "real": 0.1818,
+   "erro": -0.1222,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-06-15",
+   "metodo": "ingenuo_semanal",
+   "previsto": 0.1818,
+   "real": 0.1818,
+   "erro": 0.0,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-06-15",
+   "metodo": "sazonal",
+   "previsto": 0.3478,
+   "real": 0.1818,
+   "erro": -0.166,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-06-08",
+   "metodo": "media",
+   "previsto": 0.3145,
+   "real": 0.1818,
+   "erro": -0.1327,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-06-08",
+   "metodo": "media_movel",
+   "previsto": 0.3152,
+   "real": 0.1818,
+   "erro": -0.1334,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-06-08",
+   "metodo": "ses",
+   "previsto": 0.2477,
+   "real": 0.1818,
+   "erro": -0.0659,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-06-08",
+   "metodo": "dia_semana",
+   "previsto": 0.3027,
+   "real": 0.1818,
+   "erro": -0.1209,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-06-08",
+   "metodo": "ingenuo_semanal",
+   "previsto": 0.1364,
+   "real": 0.1818,
+   "erro": 0.0455,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-06-08",
+   "metodo": "sazonal",
+   "previsto": 0.4503,
+   "real": 0.1818,
+   "erro": -0.2685,
+   "dentro_80": false
+  },
+  {
+   "origem": "2026-06-01",
+   "metodo": "media",
+   "previsto": 0.3124,
+   "real": 0.2273,
+   "erro": -0.0851,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-06-01",
+   "metodo": "media_movel",
+   "previsto": 0.3021,
+   "real": 0.2273,
+   "erro": -0.0748,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-06-01",
+   "metodo": "ses",
+   "previsto": 0.2677,
+   "real": 0.2273,
+   "erro": -0.0405,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-06-01",
+   "metodo": "dia_semana",
+   "previsto": 0.3101,
+   "real": 0.2273,
+   "erro": -0.0828,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-06-01",
+   "metodo": "ingenuo_semanal",
+   "previsto": 0.1364,
+   "real": 0.2273,
+   "erro": 0.0909,
+   "dentro_80": true
+  },
+  {
+   "origem": "2026-06-01",
+   "metodo": "sazonal",
+   "previsto": 0.2472,
+   "real": 0.2273,
+   "erro": -0.0199,
+   "dentro_80": true
+  }
+ ],
+ "dias_previstos_por_origem": 22,
+ "ultima_origem": "2026-08-17"
+}

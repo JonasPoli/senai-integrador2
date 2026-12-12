@@ -1,0 +1,194 @@
+{
+ "tipo": "validacao_simulacao",
+ "item": "I12",
+ "data_revisao": "2026-08-24",
+ "n_revisoes": 26,
+ "risco_medio_simulado": 0.2034,
+ "frequencia_observada": 0.1923,
+ "brier": 0.1801,
+ "revisoes": [
+  {
+   "revisao": "2026-07-27",
+   "q_empresa": 195.0,
+   "risco_simulado": 0.4,
+   "ruptura_observada": true,
+   "fim_ciclo_observado": "2026-08-14"
+  },
+  {
+   "revisao": "2026-07-20",
+   "q_empresa": 135.0,
+   "risco_simulado": 0.188,
+   "ruptura_observada": true,
+   "fim_ciclo_observado": "2026-08-18"
+  },
+  {
+   "revisao": "2026-07-13",
+   "q_empresa": 325.0,
+   "risco_simulado": 0.1535,
+   "ruptura_observada": true,
+   "fim_ciclo_observado": "2026-08-10"
+  },
+  {
+   "revisao": "2026-07-06",
+   "q_empresa": 175.0,
+   "risco_simulado": 0.266,
+   "ruptura_observada": true,
+   "fim_ciclo_observado": "2026-08-10"
+  },
+  {
+   "revisao": "2026-06-29",
+   "q_empresa": 290.0,
+   "risco_simulado": 0.152,
+   "ruptura_observada": true,
+   "fim_ciclo_observado": "2026-08-14"
+  },
+  {
+   "revisao": "2026-06-22",
+   "q_empresa": 140.0,
+   "risco_simulado": 0.6915,
+   "ruptura_observada": false,
+   "fim_ciclo_observado": "2026-07-08"
+  },
+  {
+   "revisao": "2026-06-15",
+   "q_empresa": 205.0,
+   "risco_simulado": 0.2285,
+   "ruptura_observada": false,
+   "fim_ciclo_observado": "2026-07-01"
+  },
+  {
+   "revisao": "2026-06-08",
+   "q_empresa": 380.0,
+   "risco_simulado": 0.2715,
+   "ruptura_observada": false,
+   "fim_ciclo_observado": "2026-06-23"
+  },
+  {
+   "revisao": "2026-06-01",
+   "q_empresa": 0.0,
+   "risco_simulado": 0.268,
+   "ruptura_observada": false,
+   "fim_ciclo_observado": "2026-06-22"
+  },
+  {
+   "revisao": "2026-05-25",
+   "q_empresa": 315.0,
+   "risco_simulado": 0.1475,
+   "ruptura_observada": false,
+   "fim_ciclo_observado": "2026-06-12"
+  },
+  {
+   "revisao": "2026-05-18",
+   "q_empresa": 125.0,
+   "risco_simulado": 0.172,
+   "ruptura_observada": false,
+   "fim_ciclo_observado": "2026-06-02"
+  },
+  {
+   "revisao": "2026-05-11",
+   "q_empresa": 250.0,
+   "risco_simulado": 0.138,
+   "ruptura_observada": false,
+   "fim_ciclo_observado": "2026-05-27"
+  },
+  {
+   "revisao": "2026-05-04",
+   "q_empresa": 165.0,
+   "risco_simulado": 0.1675,
+   "ruptura_observada": false,
+   "fim_ciclo_observado": "2026-05-30"
+  },
+  {
+   "revisao": "2026-04-27",
+   "q_empresa": 130.0,
+   "risco_simulado": 0.091,
+   "ruptura_observada": false,
+   "fim_ciclo_observado": "2026-05-12"
+  },
+  {
+   "revisao": "2026-04-20",
+   "q_empresa": 285.0,
+   "risco_simulado": 0.1925,
+   "ruptura_observada": false,
+   "fim_ciclo_observado": "2026-05-06"
+  },
+  {
+   "revisao": "2026-04-13",
+   "q_empresa": 280.0,
+   "risco_simulado": 0.195,
+   "ruptura_observada": false,
+   "fim_ciclo_observado": "2026-04-29"
+  },
+  {
+   "revisao": "2026-04-06",
+   "q_empresa": 130.0,
+   "risco_simulado": 0.19,
+   "ruptura_observada": false,
+   "fim_ciclo_observado": "2026-04-27"
+  },
+  {
+   "revisao": "2026-03-30",
+   "q_empresa": 265.0,
+   "risco_simulado": 0.0,
+   "ruptura_observada": false,
+   "fim_ciclo_observado": "2026-04-14"
+  },
+  {
+   "revisao": "2026-03-23",
+   "q_empresa": 180.0,
+   "risco_simulado": 0.001,
+   "ruptura_observada": false,
+   "fim_ciclo_observado": "2026-04-10"
+  },
+  {
+   "revisao": "2026-03-16",
+   "q_empresa": 145.0,
+   "risco_simulado": 0.0005,
+   "ruptura_observada": false,
+   "fim_ciclo_observado": "2026-03-31"
+  },
+  {
+   "revisao": "2026-03-09",
+   "q_empresa": 280.0,
+   "risco_simulado": 0.0,
+   "ruptura_observada": false,
+   "fim_ciclo_observado": "2026-03-27"
+  },
+  {
+   "revisao": "2026-03-02",
+   "q_empresa": 290.0,
+   "risco_simulado": 0.001,
+   "ruptura_observada": false,
+   "fim_ciclo_observado": "2026-03-27"
+  },
+  {
+   "revisao": "2026-02-23",
+   "q_empresa": 170.0,
+   "risco_simulado": 0.002,
+   "ruptura_observada": false,
+   "fim_ciclo_observado": "2026-03-11"
+  },
+  {
+   "revisao": "2026-02-16",
+   "q_empresa": 125.0,
+   "risco_simulado": 0.248,
+   "ruptura_observada": false,
+   "fim_ciclo_observado": "2026-03-12"
+  },
+  {
+   "revisao": "2026-02-09",
+   "q_empresa": 380.0,
+   "risco_simulado": 0.335,
+   "ruptura_observada": false,
+   "fim_ciclo_observado": "2026-03-02"
+  },
+  {
+   "revisao": "2026-02-02",
+   "q_empresa": 0.0,
+   "risco_simulado": 0.7885,
+   "ruptura_observada": false,
+   "fim_ciclo_observado": "2026-02-20"
+  }
+ ],
+ "nota": "Usa a quantidade que a empresa pediu em cada revisão e só ciclos encerrados antes de T."
+}
