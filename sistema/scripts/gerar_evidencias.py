@@ -180,7 +180,7 @@ def figuras(base):
 def fluxo(caminho):
     fig, ax = plt.subplots(figsize=(9, 4.2)); ax.axis("off"); ax.grid(False)
     caixas = [
-        (0.02, 0.78, "Usuário\n(pergunta ou GET)"), (0.22, 0.78, "Agente\n(skill + Gemini\nFunction Calling)"),
+        (0.02, 0.78, "Usuário\n(tela Streamlit,\npergunta ou GET)"), (0.22, 0.78, "Agente\n(skill + Gemini\nFunction Calling)"),
         (0.44, 0.78, "Cliente MCP"), (0.62, 0.78, "Servidor MCP\n(ferramentas)"), (0.82, 0.78, "API local\nFastAPI (GET/JSON)"),
         (0.82, 0.45, "Validação de\nparâmetros e corte em T"), (0.62, 0.45, "Qualidade dos dados\n(M03) e leitura\nprogressiva"),
         (0.42, 0.45, "Demanda diária,\nruptura, distribuição"), (0.22, 0.45, "Previsão +\norigem móvel"),

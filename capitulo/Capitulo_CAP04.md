@@ -1,6 +1,8 @@
 # Quanto comprar de cada peça e o que muda se o fornecedor atrasar?
 
-**Autores e contribuições.** [Nome 1]: concepção do problema e escrita. [Nome 2]: estatística e conferência manual. [Nome 3]: código, API e testes. [Nome 4]: IA, RAG e MCP. Todos participaram da revisão final. *(Preencher com os nomes e papéis reais do grupo.)*
+**Autores e contribuições.** Jonas Ernesto Poli: [papel a preencher]. Wellington Fabio Cervini: [papel a preencher]. Savana Danuza Zama: [papel a preencher]. Todos participaram da revisão final.
+
+**Professores.** Eliane Crescenti e Paulo Rodolpho.
 
 **Resumo.** Toda segunda-feira, o comprador da Distribuidora Planalto decide quanto repor de 40 itens comprados de três fornecedores. Faz isso com uma regra aproximada, que não mede o risco de faltar mercadoria nem o efeito de um atraso. Nosso objetivo foi construir um protótipo que, com a informação disponível na manhã da revisão, sugira a quantidade a pedir, estime o risco de ruptura no ciclo e compare o cenário base com um cenário de atraso. O método trata a demanda censurada pelos dias sem estoque, mede o prazo efetivo de cada fornecedor e compara seis previsões por origem móvel. Combina demanda e prazo numa simulação de Monte Carlo e busca a menor quantidade que atende ao nível de serviço da classe. Uma API local, um servidor MCP e um agente com skill expõem os cálculos e citam os manuais. No item I12, com 14 dias de ruptura na janela, a fórmula normal sugeria 165 un, com risco simulado de 8,8 %; o sistema sugere 240 un, com risco de 4,9 %, dentro da meta de 5 %. Com 7 dias de atraso, os quatro itens analisados vão para a gerência. A principal limitação é ter um único ciclo sazonal no histórico.
 
@@ -24,7 +26,7 @@ A pergunta de decisão deste capítulo é: *na revisão T, quanto comprar de um 
 
 ### 1.3 Objetivo do capítulo e contribuição para o tema do livro
 
-O objetivo é apresentar um protótipo que responde a essa pergunta para qualquer item e qualquer data, e permitir que outra equipe o reproduza. A contribuição para o tema do livro está na divisão de papéis. O código determinístico faz todo o tratamento estatístico. A inteligência artificial (IA) interpreta a pergunta, recupera as regras nos manuais e redige a resposta, sem nunca produzir um número próprio. Mostramos também como verificamos essa divisão.
+O objetivo é apresentar um protótipo que responde a essa pergunta para qualquer item e qualquer data, e permitir que outra equipe o reproduza. A contribuição para o tema do livro está na divisão de papéis. O código determinístico faz todo o tratamento estatístico. A inteligência artificial (IA) interpreta a pergunta, recupera as regras nos manuais e redige a resposta, sem nunca produzir um número próprio.
 
 ## 2. Fundamentos estatísticos e computacionais
 
@@ -64,7 +66,7 @@ Em (3), r é o parâmetro de forma e p a probabilidade de sucesso da binomial ne
 
 **Prazo efetivo.** Para cada pedido completo antes de T, o prazo efetivo é L_j = data do recebimento que completou 95 % − data do pedido (dias corridos). Calculamos também a versão em dias úteis, porque a demanda é medida em dias úteis (M03, 2025, seção 7, p. 3). Pedidos em aberto não têm prazo efetivo. Incluí-los com o prazo "até hoje" enviesaria a média para baixo (M03, 2025, seção 5, p. 2). Por isso, eles entram só na simulação, condicionados à idade.
 
-**Estoque necessário pela fórmula normal.** Com demanda e prazo independentes, a demanda na cobertura tem média e desvio dados por (4) e (5). Chopra, Reinhardt e Dada (2003, p. 8) apresentam essas expressões para a demanda no prazo, com base em Silver e Peterson (1985 apud CHOPRA; REINHARDT; DADA, 2003, p. 8). Acrescentamos o ciclo R ao prazo.
+**Estoque necessário pela fórmula normal.** Com demanda e prazo independentes, a demanda na cobertura tem média e desvio dados por (4) e (5). Chopra, Reinhardt e Dada (2003, p. 8) apresentam essas expressões para a demanda no prazo, com base em Silver e Peterson (1985 apud Chopra; Reinhardt; Dada, 2003, p. 8). Acrescentamos o ciclo R ao prazo.
 
 $$ μ_D = d̄ · (L̄ + R)    (4)
 $$ σ_D = √( (L̄ + R)·s_d² + d̄²·s_L² )    (5)
@@ -194,11 +196,11 @@ $$ F = ℓ_4sem · ( ȳ_ano anterior, período coberto / ȳ_ano anterior, 4 sema
 
 Em (10), ℓ_t é o nível suavizado (un/dia útil), y_t é a demanda do dia (un) e α = 0,2 é a constante de suavização. Em (11), F é a previsão (un/dia útil) e ℓ_4sem é a média das últimas 4 semanas (un/dia útil). A razão compara, no ano anterior, as mesmas datas do período coberto (deslocadas 364 dias, para manter o dia da semana) com as 4 semanas anteriores. O método sazonal só é válido com um ano de histórico do mesmo período (M02, 2025, seção 7, p. 4).
 
-Para comparar os métodos sem olhar o futuro, usamos **validação por origem móvel**. Para cada origem T − 7, T − 14, ..., até 12 origens, cada método prevê a demanda média dos dias úteis da cobertura, usando só dados anteriores à origem. Descartamos as origens cujo período previsto alcançaria T. Uma divisão aleatória entre treino e teste misturaria passado e futuro. Cerqueira, Torgo e Mozetič (2019, p. 1) mostram que, em séries não estacionárias, as melhores estimativas vêm de métodos que preservam a ordem temporal. Também observam que uma única origem expõe o resultado às particularidades daquela origem (CERQUEIRA; TORGO; MOZETIČ, 2019, p. 7). As medidas de erro estão em (12).
+Para comparar os métodos sem olhar o futuro, usamos **validação por origem móvel**. Para cada origem T − 7, T − 14, ..., até 12 origens, cada método prevê a demanda média dos dias úteis da cobertura, usando só dados anteriores à origem. Descartamos as origens cujo período previsto alcançaria T. Uma divisão aleatória entre treino e teste misturaria passado e futuro. Cerqueira, Torgo e Mozetič (2019, p. 1) mostram que, em séries não estacionárias, as melhores estimativas vêm de métodos que preservam a ordem temporal. Também observam que uma única origem expõe o resultado às particularidades daquela origem (Cerqueira; Torgo; Mozetič, 2019, p. 7). As medidas de erro estão em (12).
 
 $$ MAE = média|e_k| ;   RMSE = √(média e_k²) ;   MAPE = média|100·e_k / y_k| ;   e_k = y_k − F_k    (12)
 
-Em (12), y_k é a demanda média observada no período previsto na origem k (un/dia útil), F_k é a previsão (un/dia útil) e e_k é o erro (un/dia útil). O RMSE é mais sensível a erros grandes que o MAE. O MAPE fica infinito ou indefinido quando y_k = 0, o que o torna inadequado para demanda intermitente (HYNDMAN; KOEHLER, 2006, p. 8). Por isso, escolhemos o método pelo MAE e mostramos o MAPE só como referência. A **cobertura** é a fração de origens em que o total observado caiu dentro do intervalo de 80 % (previsão·h ± 1,2816·s_d·√h, em que h é o número de dias previstos).
+Em (12), y_k é a demanda média observada no período previsto na origem k (un/dia útil), F_k é a previsão (un/dia útil) e e_k é o erro (un/dia útil). O RMSE é mais sensível a erros grandes que o MAE. O MAPE fica infinito ou indefinido quando y_k = 0, o que o torna inadequado para demanda intermitente (Hyndman; Koehler, 2006, p. 8). Por isso, escolhemos o método pelo MAE e mostramos o MAPE só como referência. A **cobertura** é a fração de origens em que o total observado caiu dentro do intervalo de 80 % (previsão·h ± 1,2816·s_d·√h, em que h é o número de dias previstos).
 
 **Os dois erros da decisão e o custo.** O nível de serviço fixa quanto risco de comprar pouco a empresa aceita. A simulação mede os dois lados desse equilíbrio:
 
@@ -211,9 +213,9 @@ O custo de emitir um pedido (R$ 90) não muda com a quantidade, porque a revisã
 
 ### 2.6 Conceitos de programação e IA no projeto
 
-A Tabela 3 define cada conceito e mostra onde ele aparece no fluxo. Um **modelo de linguagem** (LLM) não é confiável para aritmética: Schick *et al.* (2023, p. 1) observam que esses modelos têm dificuldade com aritmética e consulta a fatos, em que modelos muito menores se saem melhor. Por isso, o modelo de linguagem só aciona ferramentas.
+A Tabela 3 define cada conceito e mostra onde ele aparece no fluxo. Um **modelo de linguagem** (LLM) não é confiável para aritmética: Schick *et al.* (2023, p. 1) observam que esses modelos têm dificuldade com aritmética e consulta a fatos, em que modelos muito menores se saem melhor. Por isso, o modelo de linguagem só aciona ferramentas. Na **chamada de funções** (*Function Calling*), o modelo, em vez de responder com texto, indica qual função chamar e com quais parâmetros, e o programa a executa (Google, [2026a]).
 
-O **RAG** combina a memória do modelo com um índice externo de documentos, consultado a cada pergunta (LEWIS *et al.*, 2020, p. 1). Isso permite responder com a regra escrita e a sua origem. **Embeddings** são vetores que representam o sentido de um texto. Textos parecidos ficam próximos, e a proximidade é medida pela similaridade do cosseno (REIMERS; GUREVYCH, 2019, p. 1). O **MCP** (*Model Context Protocol*) é um padrão aberto de comunicação e descoberta de ferramentas entre modelos de IA e sistemas externos (HOU *et al.*, 2025, p. 1). A arquitetura tem *host*, cliente e servidor, e o servidor oferece ferramentas (HOU *et al.*, 2025, p. 5).
+O **RAG** combina a memória do modelo com um índice externo de documentos, consultado a cada pergunta (Lewis *et al.*, 2020, p. 1). Isso permite responder com a regra escrita e a sua origem. **Embeddings** são vetores que representam o sentido de um texto. Textos parecidos ficam próximos, e a proximidade é medida pela similaridade do cosseno (Reimers; Gurevych, 2019, p. 1). A API Gemini oferece modelos de embeddings para busca semântica e classificação (Google, [2026b]). O **MCP** (*Model Context Protocol*) é um padrão aberto de comunicação e descoberta de ferramentas entre modelos de IA e sistemas externos (Hou *et al.*, 2025, p. 1). A arquitetura tem *host*, cliente e servidor, e o servidor oferece ferramentas (Hou *et al.*, 2025, p. 5). Na especificação oficial, o *host* é a aplicação de IA que coordena os clientes; cada cliente mantém a conexão com um servidor, que fornece o contexto (Model Context Protocol, [2026]).
 
 **Tabela 3: conceitos de programação e IA e seu papel no projeto**
 
@@ -312,7 +314,7 @@ Organizamos o trabalho em três fases (RPI).
 - **escopo:** fora dele ficam a composição do pedido de vários itens e a troca de fornecedor;
 - **critérios de sucesso:** amostras conferidas, nenhum dado posterior a T, risco calibrado contra o passado, 100 % dos números do agente rastreáveis e falhas respondidas sem número inventado.
 
-A Spec foi escrita com a ferramenta OpenSpec, que organiza o desenvolvimento orientado por especificação (SDD). A mudança `prototipo-reposicao` tem cinco capacidades, que somam 20 requisitos com cenários testáveis (entradas, saídas, contratos e erros):
+A Spec foi escrita com a ferramenta OpenSpec, que acrescenta uma camada leve de especificação para combinar o que construir antes de escrever o código (Fission AI, [2026]). Ela organiza o desenvolvimento orientado por especificação (SDD). A mudança `prototipo-reposicao` tem cinco capacidades, que somam 20 requisitos com cenários testáveis (entradas, saídas, contratos e erros):
 
 - consulta-reposicao;
 - qualidade-dados;
@@ -322,7 +324,7 @@ A Spec foi escrita com a ferramenta OpenSpec, que organiza o desenvolvimento ori
 
 Ela foi validada com `openspec validate --strict` e arquivada ao final, o que consolidou as specs.
 
-**Implementar.** Seguimos a lista de tarefas da Spec. Cada grupo de tarefas foi fechado com os seus testes. Registramos oito mudanças durante a implementação (Apêndice B). As três mais importantes foram estas:
+**Implementar.** Seguimos a lista de tarefas da Spec. Cada grupo de tarefas foi fechado com os seus testes. Registramos nove mudanças durante a implementação (Apêndice B). As três mais importantes foram estas:
 
 - a quantidade oficial passou da fórmula normal para a simulação (seção 5.2);
 - a busca de Q passou a usar o risco após a chegada do pedido quando a meta é inatingível (seção 5.7);
@@ -332,9 +334,17 @@ Ela foi validada com `openspec validate --strict` e arquivada ao final, o que co
 
 A Figura 1 mostra o fluxo. O usuário pergunta ao agente ou chama a API diretamente. O agente carrega a skill, consulta o Gemini e executa, pelo cliente MCP, as ferramentas do servidor MCP. O servidor faz GET na API. A API valida os parâmetros e o corte em T e executa as etapas estatísticas. A resposta é um JSON com números, limitações e fontes.
 
+Para a demonstração, uma **tela web** em Streamlit consome a mesma API e não calcula nada (Figura 2). O usuário escolhe item, data, atraso e parâmetros, e vê quantidade, risco, custo, escalonamento, gráficos, previsões, qualidade, fontes e o agente. A tela abre por URL (`?item=I12&data_revisao=2026-08-24`), o que torna cada captura reproduzível. Ela foi uma segunda mudança no OpenSpec, `tela-demonstracao`.
+
+No teste de aceitação, a primeira versão guardava as respostas em cache e continuava mostrando números com a API desligada. Passamos a verificar a API sem cache a cada execução; com a API parada, a tela mostra só "Dados indisponíveis".
+
 ![Figura 1: fluxo da aplicação, da pergunta ao JSON com números e fontes.](../sistema/saidas/figuras/fig_fluxo.png)
 
 Fonte: elaborada pelos autores.
+
+![Figura 2: tela de demonstração com a decisão do I12 em 24/08/2026: quantidades, riscos, custo, escalonamento e demanda diária (un/dia útil) com os dias de ruptura em vermelho.](figuras/tela_I12_decisao_recorte.png)
+
+Fonte: captura da tela do sistema (`sistema/saidas/telas/tela_I12_decisao.png`).
 
 ### 4.3 Consulta por API e processamento em partes
 
@@ -366,23 +376,13 @@ Um exemplo de consulta é `GET http://127.0.0.1:8000/reposicao?item=I12&data_rev
  "escalonamento": {"gerencia": true, ...}, "limitacoes": [...], "fontes": {...}}
 ```
 
-Os arquivos de vendas são lidos de forma progressiva: arquivo por arquivo, em blocos de 20.000 linhas (`pd.read_csv(..., chunksize=...)`). Cada bloco é validado (duplicatas, devoluções e caixas) e reduzido a um agregado por dia e item. A memória guarda só o agregado, com cerca de 14 mil linhas, nunca as 892.979 linhas juntas. As duplicatas são procuradas dentro de cada arquivo mensal, porque a chave inclui a data e uma duplicata nunca cruza meses.
+Os arquivos de vendas são lidos de forma progressiva: arquivo por arquivo, em blocos de 20.000 linhas, com o parâmetro `chunksize` da função `read_csv`, que define quantas linhas são lidas por bloco (Pandas Development Team, [2026]). Cada bloco é validado (duplicatas, devoluções e caixas) e reduzido a um agregado por dia e item. A memória guarda só o agregado, com cerca de 14 mil linhas, nunca as 892.979 linhas juntas. As duplicatas são procuradas dentro de cada arquivo mensal, porque a chave inclui a data e uma duplicata nunca cruza meses.
 
 O agregado fica em cache e é invalidado quando algum arquivo muda. Cada consulta leva menos de 0,5 s depois do cache. Uma consulta cujo T exige dados após 31/10/2026 recebe 422 com a mensagem: "A data de revisão 2026-12-07 exige dados até 2026-12-06, mas o último dado disponível é de 2026-10-31 (M03, seção 8, p. 3)".
 
 ### 4.4 Funções estatísticas em Python
 
-O pacote `reposicao/` tem um módulo por etapa:
-
-- `dados.py`: leitura progressiva e cadastros;
-- `qualidade.py`: situação dos pedidos, saldo reconstituído, ocorrências válidas e relatório;
-- `demanda.py`: série diária, ruptura, tratamentos e distribuição;
-- `prazo.py`: prazo efetivo;
-- `previsao.py`: métodos e origem móvel;
-- `estoque.py`: equações (4) a (7);
-- `simulacao.py`: Monte Carlo e busca de Q;
-- `analise.py`: orquestração;
-- `estudos.py`: sensibilidade, validação da simulação e verificação retrospectiva.
+O pacote `reposicao/` tem um módulo por etapa: dados, qualidade, demanda, prazo, previsão, estoque (equações 4 a 7), simulação, orquestração e estudos (sensibilidade, validação e verificação retrospectiva).
 
 O trecho abaixo é o laço central da simulação. Ele percorre os dias do ciclo para todas as repetições ao mesmo tempo, com vetores numpy:
 
@@ -396,14 +396,7 @@ for t in range(H):
     inv = np.maximum(inv - d, 0.0)
 ```
 
-Os 40 testes automatizados cobrem:
-
-- as amostras de conferência;
-- as regras de qualidade (contagens, cancelamento aos 45 dias, recebimento inválido, saldo reconstituído, ocorrência após as 08:00);
-- a previsão sem olhar o futuro, a reprodutibilidade com a mesma semente, o lote e o múltiplo;
-- a API, o RAG, o MCP e o agente.
-
-Todos passam (Apêndice C).
+Os 41 testes automatizados cobrem as amostras de conferência, as regras de qualidade, a previsão sem olhar o futuro, a reprodutibilidade, o lote e o múltiplo, a API, o RAG, o MCP e o agente. Todos passam (Apêndice C).
 
 ### 4.5 Indexação e recuperação nos manuais (RAG)
 
@@ -415,15 +408,7 @@ Por exemplo, a pergunta "o que fazer quando o fornecedor atrasa?" recupera prime
 
 ### 4.6 Integração com o modelo de linguagem e as ferramentas
 
-O servidor MCP (`mcp_servidor/servidor.py`, SDK `mcp` 2.3) expõe cinco ferramentas:
-
-- `calcular_reposicao`;
-- `buscar_manuais`;
-- `comparar_previsoes`;
-- `analisar_sensibilidade`;
-- `listar_itens`.
-
-Cada uma faz um GET na API e devolve o JSON recebido. O servidor não calcula nada. O cliente MCP (`agente/cliente_mcp.py`) inicia o servidor por stdio, lista as ferramentas e as chama.
+O servidor MCP (`mcp_servidor/servidor.py`, SDK `mcp` 2.3) expõe cinco ferramentas: `calcular_reposicao`, `buscar_manuais`, `comparar_previsoes`, `analisar_sensibilidade` e `listar_itens`. Cada uma faz um GET na API e devolve o JSON recebido. O servidor não calcula nada. O cliente MCP (`agente/cliente_mcp.py`) inicia o servidor por stdio, lista as ferramentas e as chama.
 
 No modo Gemini, o agente converte o esquema de cada ferramenta MCP em uma declaração de função (*Function Calling*) e envia a pergunta com a skill como instrução de sistema e temperatura 0. Quando o modelo devolve uma chamada de função, o agente a executa via MCP e devolve o resultado, até a resposta final, com no máximo 6 passos.
 
@@ -433,7 +418,7 @@ Sem a chave, um roteador determinístico extrai item, data e atraso da pergunta 
 
 ### 4.7 Segurança
 
-A chave é lida só da variável de ambiente `GEMINI_API_KEY`. O valor nunca aparece em código, configuração, log, resposta ou captura de tela. A pasta `cache/` e arquivos `.env` estão no `.gitignore`, e os dados da atividade ficam fora do repositório. O servidor da API escuta só em 127.0.0.1.
+A chave é lida só da variável de ambiente `GEMINI_API_KEY`. O valor nunca aparece em código, configuração, log, resposta ou captura de tela. A pasta `cache/` e arquivos `.env` estão no `.gitignore`, e os dados da atividade ficam fora do repositório.
 
 ### 4.8 Papel e limites da IA no sistema
 
@@ -449,7 +434,7 @@ A Tabela 7 resume onde cada tecnologia foi usada e como a verificamos.
 
 | Tecnologia | Onde foi usada | Entrada | Saída | Como verificamos |
 |---|---|---|---|---|
-| Python (pandas, numpy, scipy) | Todos os cálculos | CSV da empresa | Demanda, prazo, Q, risco, custo | Amostras de conferência; 40 testes |
+| Python (pandas, numpy, scipy) | Todos os cálculos | CSV da empresa | Demanda, prazo, Q, risco, custo | Amostras de conferência; 41 testes |
 | FastAPI | API local | GET com parâmetros | JSON | `tests/test_api.py` (200, 404, 422) |
 | PyMuPDF + TF-IDF ou Gemini embeddings | RAG | PDFs; pergunta | Trechos com origem | `tests/test_rag.py` (seções esperadas e "sem fonte") |
 | MCP (servidor e cliente) | Ferramentas do agente | Nome e argumentos | Mesmo JSON da API | Teste "MCP igual à API" |
@@ -472,24 +457,24 @@ Todas as decisões abaixo usam os mesmos padrões da Tabela 6:
 
 ### 5.1 Escolha dos itens e as datas de demonstração
 
-Escolhemos um item e uma data para cada cenário de aceitação, usando apenas o que se sabia em cada T. A Figura 2 mostra as vendas semanais de cada item até a data da decisão.
+Escolhemos um item e uma data para cada cenário de aceitação, usando apenas o que se sabia em cada T. A Figura 3 mostra as vendas semanais de cada item até a data da decisão.
 
-![Figura 2: vendas registradas semanais (un/semana) dos quatro itens até a data de revisão (linha tracejada).](../sistema/saidas/figuras/fig_vendas_semanais.png)
+![Figura 3: vendas registradas semanais (un/semana) dos quatro itens até a data de revisão (linha tracejada).](../sistema/saidas/figuras/fig_vendas_semanais.png)
 
 Fonte: arquivos de vendas tratados pelo sistema.
 
 - **I01, rolamento 6205 (classe A, F1), em 15/06/2026: item estável com fornecedor pontual.** A média mensal variou entre 444 e 523 un/dia de maio/2025 a maio/2026. Nenhum dia de ruptura apareceu na janela. F1 entregou em 5,65 ± 0,94 dias corridos, com máximo de 8 e sem entregas parciais, em 557 pedidos do último ano.
-- **I07, kit de vedação para paradas programadas (A, F2), em 21/09/2026: item sazonal com pico à frente.** Em 2025, as vendas semanais passaram de cerca de 1.800 un para 2.441 e 2.920 un no fim de setembro e começo de outubro (Figura 3). O M01 associa esse pico às paradas de setembro e outubro (M01, 2025, seção 4, p. 4). A ocorrência CAMPANHA_CLIENTE foi registrada em 24/08/2026 e já valia em T. Escolhemos 21/09 porque a cobertura do pedido (cerca de 19 dias corridos) cai sobre as semanas de pico do ano anterior.
+- **I07, kit de vedação para paradas programadas (A, F2), em 21/09/2026: item sazonal com pico à frente.** Em 2025, as vendas semanais passaram de cerca de 1.800 un para 2.441 e 2.920 un no fim de setembro e começo de outubro (Figura 4). O M01 associa esse pico às paradas de setembro e outubro (M01, 2025, seção 4, p. 4). A ocorrência CAMPANHA_CLIENTE foi registrada em 24/08/2026 e já valia em T. Escolhemos 21/09 porque a cobertura do pedido (cerca de 19 dias corridos) cai sobre as semanas de pico do ano anterior.
 - **I33, lâmpada LED industrial (C, F3), em 14/09/2026: giro baixo com fornecedor instável.** A demanda é de 0,29 un/dia útil, com 75,5 % de dias sem venda. F3 entregou em 17,86 ± 7,05 dias corridos, contra 12 prometidos. O pedido PC002249, prometido para 05/09/2026, estava em aberto e atrasado 9 dias, e a ocorrência de 10/09/2026 anunciava nova previsão de entrega para 28/09/2026.
-- **I12, luva de raspa (B, F2), em 24/08/2026: período com zeros por ruptura.** O saldo ficou zerado em 14 dias úteis entre 24/07 e 08/08/2026, depois do atraso anunciado do PC002000 (Figura 5, na seção 5.2). Escolhemos a primeira revisão após a recomposição, quando a janela contém toda a ruptura.
+- **I12, luva de raspa (B, F2), em 24/08/2026: período com zeros por ruptura.** O saldo ficou zerado em 14 dias úteis entre 24/07 e 08/08/2026, depois do atraso anunciado do PC002000 (seção 5.2). Escolhemos a primeira revisão após a recomposição, quando a janela contém toda a ruptura.
 
-![Figura 3: vendas semanais do I07 (un/semana) por dia do ano, 2025 e 2026, até T = 21/09/2026.](../sistema/saidas/figuras/fig_sazonalidade_I07.png)
+![Figura 4: vendas semanais do I07 (un/semana) por dia do ano, 2025 e 2026, até T = 21/09/2026.](../sistema/saidas/figuras/fig_sazonalidade_I07.png)
 
 Fonte: arquivos de vendas tratados pelo sistema.
 
-A Figura 4 mostra por que o prazo prometido não serve como prazo efetivo. Com pedidos concluídos até 21/09/2026, F1 cumpriu os 5 dias prometidos em 65 % dos pedidos. F2 cumpriu os 8 dias em 24 % e F3 os 12 dias em 22 %. A cauda de F3 chega a 68 dias.
+A Figura 5 mostra por que o prazo prometido não serve como prazo efetivo. Com pedidos concluídos até 21/09/2026, F1 cumpriu os 5 dias prometidos em 65 % dos pedidos. F2 cumpriu os 8 dias em 24 % e F3 os 12 dias em 22 %. A cauda de F3 chega a 68 dias.
 
-![Figura 4: prazo efetivo (dias corridos) por fornecedor, pedidos concluídos no ano anterior a 21/09/2026.](../sistema/saidas/figuras/fig_prazos.png)
+![Figura 5: prazo efetivo (dias corridos) por fornecedor, pedidos concluídos no ano anterior a 21/09/2026.](../sistema/saidas/figuras/fig_prazos.png)
 
 Fonte: pedidos e recebimentos tratados pelo sistema.
 
@@ -508,25 +493,29 @@ A Tabela 8 reúne as quatro decisões.
 
 Fonte: `saidas/decisao_*.json`; atraso de 7 dias corridos.
 
-**I01: reposição simples.** A posição de 5.666 un cobre cerca de 12 dias úteis de demanda. Pela fórmula (6), S = 6.463,7 un, a necessidade é de 797,7 un e o lote mínimo de 1.440 un prevalece. A simulação confirma o mesmo pedido, com risco de 0,2 %, abaixo da meta de 2 %. A conclusão é simples: com F1 pontual, o lote mínimo já garante o nível de serviço.
+**I01: reposição simples.** A posição de 5.666 un cobre cerca de 12 dias úteis de demanda. Pela fórmula (6), S = 6.463,7 un, a necessidade é de 797,7 un e o lote mínimo de 1.440 un prevalece. A simulação confirma o mesmo pedido, com risco de 0,2 %, abaixo da meta de 2 %.
 
 O atraso de 7 dias, porém, mais que dobra o prazo de F1. Nesse caso, o estoque atual acaba antes da chegada em 41,4 % das repetições, risco que nenhuma quantidade corrige. Mesmo com 3.570 un, o risco fica em 41,9 %. Comprar 2.130 un a mais custa R$ 2.637,37 por mês em manutenção. Aceitar o risco com 1.440 un leva a uma perda esperada de R$ 42.219,02 em vendas.
 
-**I12: a fórmula normal não basta.** A Figura 5 mostra a ruptura e a demanda imputada. Pela fórmula: d̄ = 37,22 un/dia útil, s_d = 14,89 un/dia útil, L̄ = 9,90 dias úteis, s_L = 3,47 dias úteis e R = 6 dias úteis. Então μ_D = 37,22 × 15,90 = 591,8 un e σ_D = √(15,90 × 14,89² + 37,22² × 3,47²) = 142,0 un. Com z = 1,645, S = 825,4 un. A necessidade é 825,4 − 661 = 164,4 un, o que dá Q = 165 un.
+**I12: a fórmula normal não basta.** A Figura 6 mostra a ruptura e a demanda imputada. Pela fórmula: d̄ = 37,22 un/dia útil, s_d = 14,89 un/dia útil, L̄ = 9,90 dias úteis, s_L = 3,47 dias úteis e R = 6 dias úteis. Então μ_D = 37,22 × 15,90 = 591,8 un e σ_D = √(15,90 × 14,89² + 37,22² × 3,47²) = 142,0 un. Com z = 1,645, S = 825,4 un. A necessidade é 825,4 − 661 = 164,4 un, o que dá Q = 165 un.
 
-Na simulação, porém, 165 un levam a um risco de 8,8 %, quase o dobro da meta de 5 % (Figura 6). A razão está no prazo de F2. Ele tem cauda longa (máximo de 39 dias) e a fórmula o trata como normal. A simulação sorteia os prazos observados, inclusive os longos. O sistema sugere 240 un, com risco de 4,9 %. As 75 un a mais custam 75 × 108,87 × 0,24/12 = R$ 163,31 por mês em manutenção. Com 240 un, o estoque médio do ciclo custa R$ 791,80 por mês, e a perda esperada por ruptura é de R$ 175,79.
+Na simulação, porém, 165 un levam a um risco de 8,8 %, quase o dobro da meta de 5 % (Figura 7). A razão está no prazo de F2. Ele tem cauda longa (máximo de 39 dias) e a fórmula o trata como normal. A simulação sorteia os prazos observados, inclusive os longos. O sistema sugere 240 un, com risco de 4,9 %. As 75 un a mais custam 75 × 108,87 × 0,24/12 = R$ 163,31 por mês em manutenção. Com 240 un, o estoque médio do ciclo custa R$ 791,80 por mês, e a perda esperada por ruptura é de R$ 175,79.
 
-![Figura 5: I12, vendas registradas e demanda imputada (un/dia útil) e saldo no fim do dia (un), 120 dias antes de 24/08/2026.](../sistema/saidas/figuras/fig_ruptura_I12.png)
+![Figura 6: I12, vendas registradas e demanda imputada (un/dia útil) e saldo no fim do dia (un), 120 dias antes de 24/08/2026.](../sistema/saidas/figuras/fig_ruptura_I12.png)
 
 Fonte: vendas e estoque diário tratados pelo sistema.
 
-![Figura 6: I12 em 24/08/2026, risco de ruptura no ciclo (%) em função da quantidade pedida (un), cenário base e com atraso de 7 dias.](../sistema/saidas/figuras/fig_risco_quantidade_I12.png)
+![Figura 7: I12 em 24/08/2026, risco de ruptura no ciclo (%) em função da quantidade pedida (un), cenário base e com atraso de 7 dias.](../sistema/saidas/figuras/fig_risco_quantidade_I12.png)
 
 Fonte: simulação do sistema (5.000 repetições, semente 2026).
 
 **I12: o efeito do tratamento da ruptura.** Com os dias de ruptura incluídos, a média cai para 33,50 un/dia e o desvio sobe para 17,73 un/dia. Descartando, os valores são 36,78 e 15,08; imputando, 36,64 e 14,66. A quantidade sugerida cai de 240 un para 160 un com "incluir". Avaliadas na simulação com a demanda imputada, 160 un levam a um risco de 9,1 %. Comprar menos do item que mais faltou é exatamente o erro de que o M03 adverte (M03, 2025, seção 6, p. 3).
 
 **I33: baixo giro e pedido atrasado.** A demanda tem índice de dispersão de 1,31 e foi modelada como binomial negativa. O teste qui-quadrado não rejeitou nem a Poisson (p = 0,34) nem a binomial negativa (p = 0,47); com 151 dias e média de 0,29 un, há só 3 classes de frequência, e o teste tem pouco poder. A fórmula normal daria 4 un, mas uma normal com média de 0,29 e desvio de 0,61 coloca probabilidade em vendas negativas.
+
+![Figura 8: tela de demonstração do I33 em 14/09/2026: risco antes da chegada do pedido, escalonamento e alerta de pedido mínimo.](figuras/tela_I33_posicao_recorte.png)
+
+Fonte: captura da tela do sistema (`sistema/saidas/telas/tela_I33_posicao.png`).
 
 O ponto central do I33 é outro. Com saldo de 2 un e dois pedidos em aberto, sendo um anunciado para 28/09, a ruptura ocorre antes da chegada do pedido de T em 47,4 % das repetições. A meta de 10 % é inatingível com o pedido de hoje. O sistema então dimensiona Q para o período após a chegada, com 2 un e risco após a chegada de 8,1 %. Ele declara a limitação e envia o item à gerência. O valor do pedido (R$ 136,12) não atinge o mínimo de R$ 2.500 de F3, e o sistema alerta que a composição com outros itens cabe ao comprador (M02, 2025, seção 4, p. 3).
 
@@ -536,7 +525,7 @@ Com 7 dias de atraso, os quatro itens superam duas vezes o risco máximo da clas
 
 ### 5.3 Comparação de métodos de previsão
 
-A Tabela 9 e a Figura 7 comparam os seis métodos nas mesmas origens, com a mesma janela e o mesmo período previsto para todos.
+A Tabela 9 e a Figura 9 comparam os seis métodos nas mesmas origens, com a mesma janela e o mesmo período previsto para todos.
 
 **Tabela 9: erro de previsão por origem móvel (MAE em un/dia útil; MAPE em %; cobertura do intervalo de 80 %)**
 
@@ -551,7 +540,7 @@ A Tabela 9 e a Figura 7 comparam os seis métodos nas mesmas origens, com a mesm
 
 Fonte: `saidas/previsao_*.json`; 12 origens semanais anteriores a T (10 no sazonal do I12).
 
-![Figura 7: MAE de cada método dividido pelo MAE da média da janela, por item (adimensional).](../sistema/saidas/figuras/fig_mae_metodos.png)
+![Figura 9: MAE de cada método dividido pelo MAE da média da janela, por item (adimensional).](../sistema/saidas/figuras/fig_mae_metodos.png)
 
 Fonte: validação por origem móvel do sistema.
 
@@ -588,9 +577,9 @@ O nível de serviço tem efeito crescente: ir de 95 % para 99 % exige 70 un a ma
 
 Um cuidado de interpretação: cada risco da Tabela 10 é calculado sob o próprio modelo de demanda. A suavização exponencial mostra 2,2 % com 115 un porque prevê demanda menor. Mas ela teve o maior viés na validação (seção 5.3), então o risco real dessa quantidade seria maior. Comparar riscos entre métodos exige olhar também o erro de previsão.
 
-A Figura 8 mostra o efeito do atraso nos quatro itens.
+A Figura 10 mostra o efeito do atraso nos quatro itens.
 
-![Figura 8: risco de ruptura com a quantidade base (%) e custo mensal adicional de manutenção (R$/mês) em função do atraso simulado (dias corridos).](../sistema/saidas/figuras/fig_sensibilidade_atraso.png)
+![Figura 10: risco de ruptura com a quantidade base (%) e custo mensal adicional de manutenção (R$/mês) em função do atraso simulado (dias corridos).](../sistema/saidas/figuras/fig_sensibilidade_atraso.png)
 
 Fonte: sensibilidade do sistema para as quatro decisões.
 
@@ -620,21 +609,21 @@ A Tabela 11 lista os testes de aceitação e de falha, com entradas, resultados 
 | Giro baixo, fornecedor instável | I33, 14/09/2026, atraso 7 | Distribuição de contagem; pedido atrasado em aberto; risco sob atraso | Binomial negativa (ID 1,31); PC002249 com entrega anunciada para 28/09; risco de 51,3 % (base) e 70,1 % (atraso) | `decisao_I33_*.json`; `test_baixo_giro_usa_contagem` |
 | Período com zeros por ruptura | I12, 24/08/2026 | Venda registrada subestima; método corrige | 14 dias; média 33,50 (incluir) contra 36,64 (imputar); Q 160 contra 240 un | `tratamentos_ruptura.json`; `test_imputacao_eleva_media_com_ruptura` |
 | Duplicatas, devoluções, caixas e saldo negativo | Base completa | Corrigidos e contados, com aviso | 2.673 duplicatas; 4.587 devoluções; 50.052 linhas CX; 30 saldos negativos; 8 recebimentos inválidos; 11 cancelados | `defeitos.json`; `test_qualidade.py` |
-| API indisponível | Agente com a API em porta sem serviço | Mensagem clara, sem número | "Os dados estão indisponíveis: a API local não respondeu. Nenhuma quantidade pode ser sugerida agora." | `test_api_indisponivel`; `agente_transcricoes.json` |
+| API indisponível | Agente com a API em porta sem serviço | Mensagem clara, sem número | "Os dados estão indisponíveis: a API local não respondeu. Nenhuma quantidade pode ser sugerida agora." A tela mostra "Dados indisponíveis", sem números | `test_api_indisponivel`; `agente_transcricoes.json`; `telas/tela_falha_api.png` |
 | Data da decisão violada | I01, 07/12/2026; ocorrência às 10:05 de T | 422 com a última data; ocorrência ignorada | 422 com "último dado disponível é de 2026-10-31"; ocorrência só vale no dia seguinte | `test_data_posterior_aos_dados`; `test_ocorrencia_apos_0800_nao_vale` |
 | Pergunta sem fonte | "Qual a previsão do tempo para amanhã?" | Dizer que os manuais não tratam do tema | `encontrado: false`; similaridade de 0,058 < 0,10 | `test_sem_fonte`; `test_agente_sem_fonte` |
 | Item inexistente | I99 | 404 com itens válidos | 404; lista de I01 a I40 | `test_item_inexistente` |
 | Histórico insuficiente | I01, 02/06/2025 | Sugestão indicativa, com aviso | `historico_suficiente: false` e limitação declarada | `test_historico_insuficiente` |
 
-Fonte: `sistema/tests` (40 testes aprovados) e `sistema/saidas`.
+Fonte: `sistema/tests` (41 testes aprovados) e `sistema/saidas`.
 
 ### 5.7 Um resultado que exigiu interpretação ou revisão
 
-O resultado do I07 em 21/09/2026 nos obrigou a revisar o método. Na primeira versão, a busca procurava a menor quantidade com risco no ciclo abaixo de 2 %. Ela não encontrava nenhuma e devolvia quantidades sem sentido. No cenário de atraso, devolvia até o lote mínimo, menor que a quantidade base.
+O resultado do I07 em 21/09/2026 nos obrigou a revisar o método. Na primeira versão, a busca procurava a menor quantidade com risco no ciclo abaixo de 2 %. Ela não encontrava nenhuma e devolvia quantidades sem sentido.
 
 Ao separar o risco em "antes" e "depois" da chegada do pedido de T, entendemos o motivo. Em 52,2 % das repetições, a ruptura ocorre antes de o pedido chegar, e nenhuma quantidade comprada hoje muda isso. O risco já estava contratado pelas decisões anteriores.
 
-Para confirmar, rodamos o sistema nas revisões anteriores, sempre com informação de cada data (`saidas/I07_antecipacao.json`). O risco antes da chegada foi de:
+Nas revisões anteriores, com a informação de cada data (`saidas/I07_antecipacao.json`), o risco antes da chegada foi de:
 
 - 30,7 % em 31/08/2026;
 - 51,5 % em 07/09/2026;
@@ -642,7 +631,7 @@ Para confirmar, rodamos o sistema nas revisões anteriores, sempre com informaç
 
 O item estava sistematicamente subabastecido na entrada da temporada.
 
-Revisamos então a regra de busca. Quando a meta é inatingível, o sistema dimensiona Q para o período após a chegada e declara a limitação: "a ruptura tende a ocorrer antes da chegada do pedido e não depende da quantidade". O item é enviado à gerência, que pode negociar uma entrega antecipada. Também confirmamos que a simulação reproduz o passado (seção 5.8). A lição foi que um risco alto pode não ser erro do método; ele pode estar dizendo que a decisão de hoje chega tarde.
+Revisamos então a regra de busca. Quando a meta é inatingível, o sistema dimensiona Q para o período após a chegada e declara a limitação: "a ruptura tende a ocorrer antes da chegada do pedido e não depende da quantidade". O item é enviado à gerência, que pode negociar uma entrega antecipada. A lição foi que um risco alto pode não ser erro do método; ele pode estar dizendo que a decisão de hoje chega tarde.
 
 ### 5.8 Verificação retrospectiva
 
@@ -716,11 +705,21 @@ DISTRIBUIDORA PLANALTO S.A. **M02**: política de reposição de estoque. Ediç�
 
 DISTRIBUIDORA PLANALTO S.A. **M03**: qualidade dos dados de estoque e de vendas. Edição didática 2.0. 2025. Documento fictício para fins didáticos. Seções 2 a 9, p. 2-3.
 
+FISSION AI. **OpenSpec**: spec-driven development (SDD) for AI coding assistants. [*S. l.*]: GitHub, [2026]. Disponível em: https://github.com/Fission-AI/OpenSpec. Acesso em: 12 dez. 2026.
+
+GOOGLE. **Function calling with the Gemini API**. [*S. l.*]: Google, [2026a]. Disponível em: https://ai.google.dev/gemini-api/docs/function-calling. Acesso em: 12 dez. 2026.
+
+GOOGLE. **Embeddings**. [*S. l.*]: Google, [2026b]. Disponível em: https://ai.google.dev/gemini-api/docs/embeddings. Acesso em: 12 dez. 2026.
+
 HOU, X.; ZHAO, Y.; WANG, S.; WANG, H. **Model Context Protocol (MCP)**: landscape, security threats, and future research directions. arXiv:2503.23278v3, 2025. Disponível em: https://arxiv.org/pdf/2503.23278. Acesso em: 12 dez. 2026.
 
 HYNDMAN, R. J.; KOEHLER, A. B. Another look at measures of forecast accuracy. **International Journal of Forecasting**, v. 22, n. 4, p. 679-688, 2006. Versão do autor consultada, disponível em: https://robjhyndman.com/papers/mase.pdf. Acesso em: 12 dez. 2026.
 
 LEWIS, P. *et al.* Retrieval-augmented generation for knowledge-intensive NLP tasks. *In*: CONFERENCE ON NEURAL INFORMATION PROCESSING SYSTEMS, 34., 2020. **Advances in Neural Information Processing Systems 33**. arXiv:2005.11401v4. Disponível em: https://arxiv.org/pdf/2005.11401. Acesso em: 12 dez. 2026.
+
+MODEL CONTEXT PROTOCOL. **Architecture overview**. [*S. l.*], [2026]. Disponível em: https://modelcontextprotocol.io/docs/learn/architecture. Acesso em: 12 dez. 2026.
+
+PANDAS DEVELOPMENT TEAM. **pandas.read_csv**. [*S. l.*], [2026]. Disponível em: https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html. Acesso em: 12 dez. 2026.
 
 REIMERS, N.; GUREVYCH, I. Sentence-BERT: sentence embeddings using siamese BERT-networks. *In*: CONFERENCE ON EMPIRICAL METHODS IN NATURAL LANGUAGE PROCESSING, 2019, Hong Kong. **Proceedings** [...]. arXiv:1908.10084v1. Disponível em: https://arxiv.org/pdf/1908.10084. Acesso em: 12 dez. 2026.
 
@@ -730,7 +729,7 @@ SNYDER, R. D.; ORD, J. K.; BEAUMONT, A. **Forecasting the intermittent demand fo
 
 WANG, Y. *et al.* **FreshRetailNet-50K**: a stockout-annotated censored demand dataset for latent demand recovery and forecasting in fresh retail. arXiv:2505.16319v2, 2025. Disponível em: https://arxiv.org/pdf/2505.16319v2. Acesso em: 12 dez. 2026.
 
-Nota: as páginas citadas das obras externas são as dos arquivos PDF consultados (a capa conta como p. 1), guardados na pasta `referencias/`.
+Nota: as páginas citadas das obras externas são as dos arquivos PDF consultados (a capa conta como p. 1). Todos os documentos citados estão em PDF na pasta `fontes/`; os sites foram salvos em PDF na data de acesso, como comprovante.
 
 ## Apêndice A: Reprodução
 
@@ -755,28 +754,29 @@ As dependências estão em `sistema/requirements.txt`.
 5. `python -m agente.agente "Quanto comprar do I33 em 14/09/2026 se o fornecedor atrasar 7 dias?"`.
 6. `python -m pytest -q`.
 7. `python scripts/gerar_evidencias.py` e `python scripts/evidencia_defeitos.py`, que geram `saidas/` e as figuras.
+8. `python -m streamlit run tela/app.py` abre a tela em http://localhost:8501; `python scripts/capturar_telas.py` refaz as capturas.
 
 As decisões de demonstração estão em `config/demonstracoes.toml`. Com a mesma semente, os JSON são idênticos.
 
-**Código.** O código completo está na pasta `sistema/`: [indicar aqui o endereço do repositório do grupo].
+**Código.** O código completo, as specs e as evidências estão em https://github.com/JonasPoli/senai-integrador2 (pastas `sistema/` e `capitulo/`). Os dados, os manuais e os PDFs das fontes não estão no repositório, porque são material do professor e de terceiros.
 
 ## Apêndice B: PRD e Spec
 
 - **PRD:** `sistema/docs/PRD.md`, com usuário, problema, objetivo, escopo e critérios de sucesso.
-- **Spec:** `sistema/openspec/specs/`, com as capacidades consulta-reposicao, qualidade-dados, calculo-reposicao, busca-manuais e agente-ia (20 requisitos, cada um com cenários).
-- **Histórico da mudança:** `sistema/openspec/changes/archive/2026-12-12-prototipo-reposicao/`, com a proposta, o design e as tarefas.
+- **Spec:** `sistema/openspec/specs/`, com as capacidades consulta-reposicao, qualidade-dados, calculo-reposicao, busca-manuais, agente-ia e tela-demonstracao (26 requisitos, cada um com cenários).
+- **Histórico das mudanças:** `sistema/openspec/changes/archive/` (`prototipo-reposicao` e `tela-demonstracao`), com a proposta, o design e as tarefas de cada uma.
 - **Registro do RPI e das mudanças:** `sistema/docs/RPI.md`.
 
 Nenhum desses arquivos contém chaves ou senhas.
 
 ## Apêndice C: Testes e evidências
 
-O comando `python -m pytest -q`, com a API no ar, resultou em "40 passed". Os testes estão distribuídos assim:
+O comando `python -m pytest -q`, com a API no ar, resultou em "41 passed". Os testes estão distribuídos assim:
 
 - conferência das amostras: 8;
 - qualidade dos dados: 7;
 - previsão e decisão: 6;
-- API: 7;
+- API: 8;
 - RAG: 5;
 - MCP e agente: 7.
 
@@ -785,7 +785,7 @@ As evidências estão em `sistema/saidas/`:
 - decisão, previsão, sensibilidade, validação da simulação e verificação retrospectiva de cada item;
 - `tratamentos_ruptura.json`, `defeitos.json` e `I07_antecipacao.json`;
 - `agente_transcricoes.json`, com sete perguntas, as ferramentas chamadas e a verificação de números;
-- as figuras.
+- as figuras e as capturas da tela (`saidas/telas/`).
 
 ## Apêndice D: Registro de uso de IA
 
@@ -795,6 +795,7 @@ As evidências estão em `sistema/saidas/`:
 |---|---|---|---|---|
 | 12/12/2026 | Claude (Anthropic), assistente de programação | Exploração dos dados, planejamento (PRD, Spec OpenSpec), código do sistema, testes e rascunho deste capítulo | Aceitos após revisão. Alterados durante o trabalho: imputação local, quantidade por simulação, risco após a chegada, sementes comuns (Apêndice B, RPI) | 40 testes; conferência manual das amostras (Tabela 2); leitura dos JSON de saída; números do texto conferidos com `saidas/` |
 | 12/12/2026 | Claude, subagente de pesquisa | Busca e download de PDFs abertos das referências | Aceitas só as referências com PDF baixado e texto conferido; descartadas as sem PDF aberto (ex.: Tashman, 2000; Metropolis e Ulam, 1949) | Extração do texto dos PDFs e conferência das páginas citadas |
+| 12/12/2026 | Claude, com as skills OpenSpec e GrillMe | Entrevista sobre as decisões do trabalho (fontes, norma de citação, layout, tela, repositório) e planejamento e implementação da tela de demonstração | Decisões tomadas pelos alunos; a skill só formulou as perguntas e as alternativas | Revisão das respostas; tela testada com as capturas e o teste de falha da API |
 | [data] | Gemini (`gemini-2.5-flash`) | Agente do sistema: interpretar perguntas e redigir respostas | [a preencher após a execução com a chave] | Verificação automática de números; comparação com o JSON |
 
 Fonte: elaborada pelos autores. *A equipe deve revisar e completar esta tabela com o próprio uso.*

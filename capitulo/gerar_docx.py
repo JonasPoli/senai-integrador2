@@ -1,16 +1,25 @@
-"""Converte Capitulo_CAP04.md em .docx usando os estilos de atividade/Modelo_do_Capitulo.docx.
+"""Converte Capitulo_CAP04.md em .docx sobre o modelo do professor, usando SÓ ESTILOS.
+
+Nenhuma formatação direta é aplicada ao texto: cada parágrafo e cada trecho
+recebe um estilo nomeado. Para mudar a aparência de todo o capítulo, altere o
+estilo no Word (Página Inicial > Estilos > Modificar). Estilos usados:
+
+  Parágrafo: Title, Heading 1, Heading 2, List Bullet, List Number (do modelo) e
+             Corpo do texto, Legenda de figura, Título de tabela, Fonte,
+             Figura, Equação, Código, Citação, Texto de tabela, Cabeçalho de tabela
+  Caractere: Strong, Emphasis (do Word) e Código no texto
 
 Uso:  python gerar_docx.py
 """
 import re
-import sys
 from pathlib import Path
 
 from docx import Document
+from docx.enum.style import WD_STYLE_TYPE
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
-from docx.shared import Cm, Pt, RGBColor
+from docx.shared import Cm, Pt
 
 AQUI = Path(__file__).resolve().parent
 MODELO = AQUI.parent / "atividade" / "Modelo_do_Capitulo.docx"
@@ -20,22 +29,72 @@ SAIDA = AQUI / "Capitulo_CAP04.docx"
 INLINE = re.compile(r"(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`)")
 
 
-def runs(par, texto, tamanho=None, italico=False):
+# ------------------------------------------------------------------ estilos
+def estilo_par(doc, nome, base="Normal", tamanho=None, fonte=None, alinhamento=None, negrito=None,
+               italico=None, recuo=None, antes=None, depois=None, junto_proximo=None):
+    st = doc.styles
+    s = st[nome] if nome in [x.name for x in st] else st.add_style(nome, WD_STYLE_TYPE.PARAGRAPH)
+    s.base_style = st[base]
+    s.quick_style = True
+    if tamanho: s.font.size = Pt(tamanho)
+    if fonte:
+        s.font.name = fonte
+        s.element.rPr.rFonts.set(qn("w:eastAsia"), fonte)
+    if negrito is not None: s.font.bold = negrito
+    if italico is not None: s.font.italic = italico
+    pf = s.paragraph_format
+    if alinhamento is not None: pf.alignment = alinhamento
+    if recuo is not None: pf.left_indent = recuo
+    if antes is not None: pf.space_before = antes
+    if depois is not None: pf.space_after = depois
+    if junto_proximo is not None: pf.keep_with_next = junto_proximo
+    return s
+
+
+def estilo_car(doc, nome, fonte=None, negrito=None, italico=None):
+    st = doc.styles
+    if nome in [x.name for x in st]:
+        return st[nome]
+    s = st.add_style(nome, WD_STYLE_TYPE.CHARACTER)
+    s.quick_style = True
+    if fonte:
+        s.font.name = fonte
+    if negrito is not None: s.font.bold = negrito
+    if italico is not None: s.font.italic = italico
+    return s
+
+
+def criar_estilos(doc):
+    J, C = WD_ALIGN_PARAGRAPH.JUSTIFY, WD_ALIGN_PARAGRAPH.CENTER
+    estilo_par(doc, "Corpo do texto", alinhamento=J)
+    estilo_par(doc, "Figura", alinhamento=C, antes=Pt(6), depois=Pt(2), junto_proximo=True)
+    estilo_par(doc, "Legenda de figura", tamanho=9, alinhamento=C, depois=Pt(2))
+    estilo_par(doc, "Título de tabela", tamanho=10, negrito=True, antes=Pt(8), depois=Pt(3), junto_proximo=True)
+    estilo_par(doc, "Fonte", tamanho=9, depois=Pt(10))
+    estilo_par(doc, "Equação", fonte="Cambria Math", alinhamento=C, antes=Pt(4), depois=Pt(4))
+    estilo_par(doc, "Código", fonte="Consolas", tamanho=8, recuo=Cm(0.5), depois=Pt(0))
+    estilo_par(doc, "Citação", tamanho=10, recuo=Cm(1), depois=Pt(2))
+    estilo_par(doc, "Texto de tabela", tamanho=8.5, depois=Pt(0))
+    estilo_par(doc, "Cabeçalho de tabela", base="Texto de tabela", negrito=True)
+    estilo_car(doc, "Strong", negrito=True)
+    estilo_car(doc, "Emphasis", italico=True)
+    estilo_car(doc, "Código no texto", fonte="Consolas")
+
+
+# ------------------------------------------------------------------ texto
+def runs(par, texto):
+    """Marcações inline viram estilos de caractere (nunca formatação direta)."""
     for parte in INLINE.split(texto):
         if not parte:
             continue
         if parte.startswith("**") and parte.endswith("**"):
-            r = par.add_run(parte[2:-2]); r.bold = True
+            par.add_run(parte[2:-2], style="Strong")
         elif parte.startswith("`") and parte.endswith("`"):
-            r = par.add_run(parte[1:-1]); r.font.name = "Consolas"
+            par.add_run(parte[1:-1], style="Código no texto")
         elif parte.startswith("*") and parte.endswith("*") and len(parte) > 2:
-            r = par.add_run(parte[1:-1]); r.italic = True
+            par.add_run(parte[1:-1], style="Emphasis")
         else:
-            r = par.add_run(parte)
-        if tamanho:
-            r.font.size = Pt(tamanho)
-        if italico:
-            r.italic = True
+            par.add_run(parte)
 
 
 def limpar_corpo(doc):
@@ -53,24 +112,21 @@ def tabela(doc, linhas):
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
     for i, r in enumerate(cel):
         for j in range(n):
-            c = t.cell(i, j)
-            c.paragraphs[0].text = ""
-            runs(c.paragraphs[0], r[j] if j < len(r) else "", tamanho=8.5)
-            if i == 0:
-                for run in c.paragraphs[0].runs:
-                    run.bold = True
-                sh = c._tc.get_or_add_tcPr()
-                from docx.oxml import OxmlElement
-                shd = OxmlElement("w:shd"); shd.set(qn("w:val"), "clear"); shd.set(qn("w:fill"), "DCE6F0")
-                sh.append(shd)
+            p = t.cell(i, j).paragraphs[0]
+            p.style = "Cabeçalho de tabela" if i == 0 else "Texto de tabela"
+            runs(p, r[j] if j < len(r) else "")
+    # repete o cabeçalho em quebras de página
+    from docx.oxml import OxmlElement
+    trPr = t.rows[0]._tr.get_or_add_trPr()
+    h = OxmlElement("w:tblHeader"); h.set(qn("w:val"), "true"); trPr.append(h)
 
 
 def main():
     doc = Document(str(MODELO))
     limpar_corpo(doc)
+    criar_estilos(doc)
     linhas = ENTRADA.read_text(encoding="utf-8").splitlines()
-    i = 0
-    titulo_feito = False
+    i, titulo_feito = 0, False
     while i < len(linhas):
         l = linhas[i]
         if not l.strip():
@@ -78,15 +134,17 @@ def main():
         if l.startswith("```"):
             i += 1
             while i < len(linhas) and not linhas[i].startswith("```"):
-                p = doc.add_paragraph(); r = p.add_run(linhas[i]); r.font.name = "Consolas"; r.font.size = Pt(8)
-                p.paragraph_format.space_after = Pt(0); p.paragraph_format.left_indent = Cm(0.5)
-                i += 1
+                doc.add_paragraph(linhas[i], style="Código"); i += 1
             i += 1; continue
         if l.startswith("|"):
             bloco = []
             while i < len(linhas) and linhas[i].startswith("|"):
                 bloco.append(linhas[i]); i += 1
             tabela(doc, bloco); continue
+        if l.startswith("> "):
+            while i < len(linhas) and linhas[i].startswith(">"):
+                runs(doc.add_paragraph(style="Citação"), linhas[i][1:].strip()); i += 1
+            continue
         if l.startswith("# ") and not titulo_feito:
             doc.add_paragraph(l[2:].strip(), style="Title"); titulo_feito = True
         elif l.startswith("## "):
@@ -95,49 +153,29 @@ def main():
             doc.add_paragraph(l[4:].strip(), style="Heading 2")
         elif l.startswith("!["):
             m = re.match(r"!\[(.*?)\]\((.*?)\)", l)
-            p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            p.add_run().add_picture(str((AQUI / m.group(2)).resolve()), width=Cm(15.5))
-            c = doc.add_paragraph(); c.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            runs(c, m.group(1), tamanho=9)
-            if c.runs:
-                c.runs[0].bold = False
+            doc.add_paragraph(style="Figura").add_run().add_picture(str((AQUI / m.group(2)).resolve()), width=Cm(15.5))
+            runs(doc.add_paragraph(style="Legenda de figura"), m.group(1))
         elif l.startswith("$$"):
-            texto = l[2:].strip()
-            mnum = re.search(r"\s+(\(\d+\))\s*$", texto)
-            num = mnum.group(1) if mnum else ""
-            eq = texto[: mnum.start()] if mnum else texto
-            p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            r = p.add_run(eq.strip()); r.font.name = "Cambria Math"; r.font.size = Pt(11)
-            if num:
-                r2 = p.add_run("      " + num); r2.font.size = Pt(11)
-        elif l.startswith("> "):
-            bloco = []
-            while i < len(linhas) and linhas[i].startswith(">"):
-                bloco.append(linhas[i][1:].strip()); i += 1
-            for b in bloco:
-                p = doc.add_paragraph(); p.paragraph_format.left_indent = Cm(1); p.paragraph_format.space_after = Pt(2)
-                runs(p, b, tamanho=10)
-            continue
-        elif re.match(r"^- ", l):
-            p = doc.add_paragraph(style="List Bullet"); runs(p, l[2:].strip())
+            doc.add_paragraph(re.sub(r"\s{2,}(\(\d+\))\s*$", r"\t\1", l[2:].strip()), style="Equação")
+        elif l.startswith("- "):
+            runs(doc.add_paragraph(style="List Bullet"), l[2:].strip())
         elif re.match(r"^\d+\. ", l):
-            p = doc.add_paragraph(style="List Number"); runs(p, re.sub(r"^\d+\.\s", "", l).strip())
-        elif l.startswith("Fonte:") or l.startswith("Nota:"):
-            p = doc.add_paragraph(); runs(p, l.strip(), tamanho=9)
+            runs(doc.add_paragraph(style="List Number"), re.sub(r"^\d+\.\s", "", l).strip())
+        elif l.startswith(("Fonte:", "Nota:")):
+            runs(doc.add_paragraph(style="Fonte"), l.strip())
         elif re.match(r"^\*\*Tabela [\w]+:", l):
-            p = doc.add_paragraph(); runs(p, l.strip(), tamanho=10)
-            p.paragraph_format.keep_with_next = True; p.paragraph_format.space_after = Pt(3)
+            runs(doc.add_paragraph(style="Título de tabela"), l.strip()[2:-2])
         else:
-            p = doc.add_paragraph(); runs(p, l.strip())
-            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+            runs(doc.add_paragraph(style="Corpo do texto"), l.strip())
         i += 1
-    for sec in doc.sections:  # rodapé/cabeçalho do modelo -> identificação do capítulo
+    for sec in doc.sections:  # identificação do capítulo no rodapé do modelo
         for parte in (sec.footer, sec.header, sec.first_page_footer, sec.first_page_header):
             for par in parte.paragraphs:
                 for r in par.runs:
                     if "Modelo de capítulo" in r.text:
                         r.text = r.text.replace("Modelo de capítulo", "CAP04 · Quanto comprar e o que muda se o fornecedor atrasar")
     doc.core_properties.title = "Quanto comprar de cada peça e o que muda se o fornecedor atrasar?"
+    doc.core_properties.author = "Jonas Ernesto Poli; Wellington Fabio Cervini; Savana Danuza Zama"
     doc.save(str(SAIDA))
     print("gerado:", SAIDA)
 

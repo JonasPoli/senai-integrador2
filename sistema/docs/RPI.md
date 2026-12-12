@@ -44,3 +44,4 @@ Seguimos a ordem de `tasks.md`. Cada grupo de tarefas foi fechado com os seus te
 | 6 | A sensibilidade passou a usar o mesmo número de simulações da decisão | Os valores de referência da sensibilidade divergiam da decisão (2.000 contra 5.000 repetições) |
 | 7 | O teste de RAG para "cancelado" passou a aceitar M02 §3 entre os 3 primeiros trechos | O TF-IDF ranqueia M03 §9 ("pedidos considerados cancelados") em primeiro. Isso é uma limitação conhecida da busca lexical. |
 | 8 | Devoluções contadas sem duplicatas (4.587) | 13 das 4.600 linhas DEV eram duplicadas |
+| 9 | Mudança OpenSpec `tela-demonstracao`: a tela passou a verificar a API sem cache a cada execução | No teste de aceitação, a tela continuava mostrando números com a API desligada, porque as respostas ficavam em cache por 10 min. Isso violava o requisito "Falhas visíveis" |
