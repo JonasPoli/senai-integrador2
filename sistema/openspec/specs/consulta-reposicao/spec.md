@@ -45,3 +45,10 @@ O sistema SHALL expor `GET /saude`, `GET /itens`, `GET /qualidade`, `GET /previs
 #### Scenario: Sensibilidade
 - **WHEN** o cliente chama `GET /sensibilidade?item=I07&data_revisao=2026-08-31`
 - **THEN** a resposta traz quantidade, risco e custo mensal para vários atrasos, níveis de serviço, janelas e métodos
+
+### Requirement: Série diária para gráficos
+O sistema SHALL expor `GET /serie` com `item`, `data_revisao`, `janela_dias` e `tratamento_ruptura`. A resposta tem uma linha por dia útil da janela, com vendas registradas, demanda tratada, saldo final e indicação de ruptura. Ela usa apenas datas anteriores a T.
+
+#### Scenario: Série respeita o corte
+- **WHEN** o cliente chama `GET /serie?item=I12&data_revisao=2026-08-24`
+- **THEN** todas as datas da resposta são anteriores a 2026-08-24, e os 14 dias de ruptura da janela vêm marcados

@@ -43,3 +43,11 @@ def test_historico_insuficiente():
 def test_verificacao_marcada():
     r = c.get("/verificacao", params={"item": "I01", "data_revisao": "2026-06-15"})
     assert r.status_code == 200 and "POSTERIORES" in r.json()["aviso"]
+
+
+def test_serie_respeita_corte():
+    r = c.get("/serie", params={"item": "I12", "data_revisao": "2026-08-24"})
+    assert r.status_code == 200
+    j = r.json()
+    assert all(d["data"] < "2026-08-24" for d in j["dias"])
+    assert j["dias_ruptura"] == 14

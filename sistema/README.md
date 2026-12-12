@@ -13,6 +13,7 @@ Este protótipo sugere, para um item e uma data de revisão T, **quanto comprar*
 | `rag/` | Indexação dos manuais por seção e página, embeddings (Gemini ou TF-IDF local) e busca |
 | `mcp_servidor/servidor.py` | Servidor MCP (stdio) com as ferramentas `calcular_reposicao`, `buscar_manuais`, `comparar_previsoes`, `analisar_sensibilidade` e `listar_itens` |
 | `agente/` | Cliente MCP e agente (Gemini Function Calling + skill), com modo determinístico |
+| `tela/app.py` | Tela de demonstração em Streamlit (consome a API; não calcula nada) |
 | `skills/analise-reposicao/SKILL.md` | Skill escrita pela equipe e carregada como instrução do agente |
 | `config/parametros.toml` | Configuração versionada: caminhos, padrões das escolhas da equipe e limites |
 | `config/demonstracoes.toml` | Itens e datas das demonstrações |
@@ -47,11 +48,17 @@ Este protótipo sugere, para um item e uma data de revisão T, **quanto comprar*
    ```
    python -m agente.agente "Quanto comprar do I33 em 14/09/2026 se o fornecedor atrasar 7 dias?"
    ```
-7. Rode os testes. Com a API no ar, todos executam; sem ela, os testes que dependem da API são pulados:
+7. Abra a **tela de demonstração** (com a API no ar, em outro terminal):
+   ```
+   python -m streamlit run tela/app.py
+   ```
+   Ela abre em http://localhost:8501. Para abrir já calculada, use a URL com os parâmetros:
+   `http://localhost:8501/?item=I12&data_revisao=2026-08-24&atraso_dias=7`. A tela não calcula nada: todos os números vêm da API. Para regerar as capturas de `saidas/telas/`, rode `python scripts/capturar_telas.py` (usa o Google Chrome instalado, via Playwright).
+8. Rode os testes. Com a API no ar, todos executam; sem ela, os testes que dependem da API são pulados:
    ```
    python -m pytest -q
    ```
-8. Gere as evidências e as figuras do capítulo:
+9. Gere as evidências e as figuras do capítulo:
    ```
    python scripts/gerar_evidencias.py
    ```

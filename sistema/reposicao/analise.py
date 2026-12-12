@@ -272,7 +272,8 @@ def analisar(base: Base, item: str, data_revisao, **kw) -> dict:
     escal = ra_b["risco_ruptura"] > 2 * risco_max
     escalonamento = {
         "gerencia": bool(escal),
-        "regra": f"risco com Q base no atraso ({ra_b['risco_ruptura']:.3f}) > 2 × {risco_max:.2f} = {2 * risco_max:.2f}",
+        "regra": (f"risco com Q base no atraso ({ra_b['risco_ruptura'] * 100:.1f} %) "
+                  f"{'>' if escal else '≤'} 2 × {risco_max * 100:.0f} % = {2 * risco_max * 100:.0f} %").replace(".", ","),
         "comparacao": {
             "comprar_mais_agora": {"quantidade": Qa, "risco": ra_a["risco_ruptura"],
                                    "manutencao_mensal_adicional_rs": custos["manutencao_mensal_adicional_rs"]},

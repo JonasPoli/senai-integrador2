@@ -125,6 +125,34 @@ def verificacao(item: str, data_revisao: str, atraso_dias: Optional[int] = None)
     return verificacao_retrospectiva(base(), item, data_revisao, atraso_dias=atraso_dias)
 
 
+@app.get("/serie")
+def serie(item: str, data_revisao: str, janela_dias: Optional[int] = None,
+          tratamento_ruptura: Optional[str] = None):
+    """Série diária da janela anterior a T (vendas, demanda tratada, saldo, ruptura), para gráficos."""
+    import datetime as dt
+    from reposicao import demanda as dem
+    from reposicao.analise import _limpar, montar_parametros
+    b = base()
+    p = montar_parametros(b, item, data_revisao, janela_dias=janela_dias, tratamento_ruptura=tratamento_ruptura)
+    T = dt.date.fromisoformat(p["data_revisao"])
+    bruta = dem.serie_diaria(b, item, b.primeira_data, T)
+    trat = dem.tratar_ruptura(bruta, "imputar" if p["tratamento_ruptura"] == "descartar" else p["tratamento_ruptura"])
+    ini = T - dt.timedelta(days=p["janela_dias"])
+    trat = trat[trat["data"] >= ini]
+    linhas = [{"data": r.data.isoformat(), "vendas": r.vendas, "demanda": r.demanda,
+               "saldo": None if pd_isna(r.saldo) else r.saldo, "ruptura": bool(r.ruptura)} for r in trat.itertuples()]
+    return _limpar({"item": item, "data_revisao": p["data_revisao"], "janela_inicio": ini.isoformat(),
+                    "tratamento_ruptura": p["tratamento_ruptura"], "dias": linhas,
+                    "dias_ruptura": sum(l["ruptura"] for l in linhas)})
+
+
+def pd_isna(v) -> bool:
+    try:
+        return v != v  # NaN
+    except Exception:
+        return False
+
+
 @app.get("/manuais/buscar")
 def manuais_buscar(pergunta: str, top_k: Optional[int] = None):
     return buscador().buscar(pergunta, top_k)
