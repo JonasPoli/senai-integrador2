@@ -53,6 +53,6 @@ porta = 8000
 timeout_s = 120
 
 [agente]
-modelo = "gemini-2.5-flash"
+modelo = "gemini-3.5-flash-lite"  # 12/12/2026: o Google desativou o gemini-2.5-flash para contas novas (erro 404)
 modelo_embedding = "gemini-embedding-001"
 max_passos = 6

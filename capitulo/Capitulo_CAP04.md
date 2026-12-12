@@ -324,7 +324,7 @@ A Spec foi escrita com a ferramenta OpenSpec, que acrescenta uma camada leve de 
 
 Ela foi validada com `openspec validate --strict` e arquivada ao final, o que consolidou as specs.
 
-**Implementar.** Seguimos a lista de tarefas da Spec. Cada grupo de tarefas foi fechado com os seus testes. Registramos nove mudanças durante a implementação (Apêndice B). As três mais importantes foram estas:
+**Implementar.** Seguimos a lista de tarefas da Spec. Cada grupo de tarefas foi fechado com os seus testes. Registramos dez mudanças durante a implementação (Apêndice B). As três mais importantes foram estas:
 
 - a quantidade oficial passou da fórmula normal para a simulação (seção 5.2);
 - a busca de Q passou a usar o risco após a chegada do pedido quando a meta é inatingível (seção 5.7);
@@ -796,6 +796,6 @@ As evidências estão em `sistema/saidas/`:
 | 12/12/2026 | Claude (Anthropic), assistente de programação | Exploração dos dados, planejamento (PRD, Spec OpenSpec), código do sistema, testes e rascunho deste capítulo | Aceitos após revisão. Alterados durante o trabalho: imputação local, quantidade por simulação, risco após a chegada, sementes comuns (Apêndice B, RPI) | 40 testes; conferência manual das amostras (Tabela 2); leitura dos JSON de saída; números do texto conferidos com `saidas/` |
 | 12/12/2026 | Claude, subagente de pesquisa | Busca e download de PDFs abertos das referências | Aceitas só as referências com PDF baixado e texto conferido; descartadas as sem PDF aberto (ex.: Tashman, 2000; Metropolis e Ulam, 1949) | Extração do texto dos PDFs e conferência das páginas citadas |
 | 12/12/2026 | Claude, com as skills OpenSpec e GrillMe | Entrevista sobre as decisões do trabalho (fontes, norma de citação, layout, tela, repositório) e planejamento e implementação da tela de demonstração | Decisões tomadas pelos alunos; a skill só formulou as perguntas e as alternativas | Revisão das respostas; tela testada com as capturas e o teste de falha da API |
-| [data] | Gemini (`gemini-2.5-flash`) | Agente do sistema: interpretar perguntas e redigir respostas | [a preencher após a execução com a chave] | Verificação automática de números; comparação com o JSON |
+| [data] | Gemini (`gemini-3.5-flash-lite`) | Agente do sistema: interpretar perguntas e redigir respostas | [a preencher após a execução com a chave] | Verificação automática de números; comparação com o JSON |
 
 Fonte: elaborada pelos autores. *A equipe deve revisar e completar esta tabela com o próprio uso.*

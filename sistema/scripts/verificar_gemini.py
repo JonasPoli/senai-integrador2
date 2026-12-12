@@ -61,6 +61,21 @@ def main() -> int:
         if not existe:
             sugest = sorted(n for n in nomes if ("embedding" in n) == (chave == "modelo_embedding") and "gemini" in n)[:8]
             print(f"      troque em config/parametros.toml por um destes: {', '.join(sugest)}")
+    # estar na lista não garante acesso: faz uma chamada real e curta a cada modelo
+    from agente.agente import _mensagem_segura
+    try:
+        cliente.models.generate_content(model=CFG["agente"]["modelo"], contents="Responda apenas: ok")
+        print(f"   chamada de teste ao {CFG['agente']['modelo']}: OK")
+    except Exception as e:
+        print(f"   chamada de teste ao {CFG['agente']['modelo']} FALHOU: {_mensagem_segura(e)}")
+        print("      troque [agente] modelo em config/parametros.toml pelo modelo indicado na mensagem")
+        return 1
+    try:
+        cliente.models.embed_content(model=CFG["agente"]["modelo_embedding"], contents="teste")
+        print(f"   chamada de teste ao {CFG['agente']['modelo_embedding']}: OK")
+    except Exception as e:
+        print(f"   chamada de teste ao {CFG['agente']['modelo_embedding']} FALHOU: {_mensagem_segura(e)}")
+        return 1
     rel["modelos"] = {k: CFG["agente"][k] for k in ("modelo", "modelo_embedding")}
     if not ok:
         return 1
