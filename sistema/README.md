@@ -24,6 +24,8 @@ Este protótipo sugere, para um item e uma data de revisão T, **quanto comprar*
 
 ## Reprodução passo a passo
 
+> **Para rodar com a chave do Gemini no terminal, siga o guia [docs/COMO_EXECUTAR.md](docs/COMO_EXECUTAR.md)**: onde colocar a chave, os comandos de cada terminal, a verificação com `scripts/verificar_gemini.py` e a solução de problemas comuns.
+
 1. Instale o Python 3.11 ou superior (testado em 3.14.2) e as dependências:
    ```
    pip install -r requirements.txt
