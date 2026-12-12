@@ -107,6 +107,8 @@ Com a chave, `saidas/agente_transcricoes.json` passa a registrar `"modo": "gemin
 | Erro 429 / `RESOURCE_EXHAUSTED` | Cota gratuita esgotada | Espere alguns minutos e rode de novo |
 | Erro 400 / 403 com `API key` | Chave inválida ou sem permissão | Gere outra chave no Google AI Studio e repita o passo 2 |
 | O agente responde `modo: deterministico` com aviso "Gemini indisponível" | Qualquer erro na chamada ao Gemini | Rode `python scripts/verificar_gemini.py` para ver a etapa que falha |
+| `[Errno 10048] ... 8000` ao subir a API | A porta 8000 já está em uso (outra API aberta, em outro terminal ou esquecida em segundo plano) | Feche a outra API (Ctrl+C no terminal dela) ou descubra o processo com `Get-NetTCPConnection -LocalPort 8000` e encerre com `Stop-Process -Id <OwningProcess>`. Para usar outra porta, rode a API com `--port 8001` e, em cada terminal que usa a API, defina `$env:REPOSICAO_API_URL = "http://127.0.0.1:8001"` |
+| `404 Not Found` em `GET /` | Versões antigas não tinham página na raiz | Abra http://127.0.0.1:8000/docs (a raiz agora redireciona para lá) |
 | A tela mostra "Dados indisponíveis" | A API não está no ar | Rode o passo 3 |
 | A busca nos manuais diz "sem fonte" para perguntas que estão nos manuais | Limite de similaridade alto para os embeddings do Gemini | Ajuste o limite sugerido pelo script (passo 4) |
 

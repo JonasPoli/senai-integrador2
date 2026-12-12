@@ -69,6 +69,13 @@ Q = dict(
 )
 
 
+@app.get("/", include_in_schema=False)
+def raiz():
+    """A raiz leva à documentação interativa da API."""
+    from fastapi.responses import RedirectResponse
+    return RedirectResponse("/docs")
+
+
 @app.get("/saude")
 def saude():
     b = base()

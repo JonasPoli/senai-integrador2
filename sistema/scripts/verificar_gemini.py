@@ -24,6 +24,7 @@ sys.path.insert(0, str(RAIZ))
 with open(RAIZ / "config" / "parametros.toml", "rb") as f:
     CFG = tomllib.load(f)
 
+API = os.environ.get("REPOSICAO_API_URL", "http://127.0.0.1:8000")
 DENTRO = ["quando um pedido é considerado cancelado?", "qual o nível de serviço da classe B?",
           "como tratar devoluções nas vendas?", "o que fazer quando o fornecedor atrasa?",
           "qual o custo de emitir um pedido?", "como converter caixas em unidades?"]
@@ -87,15 +88,15 @@ def main() -> int:
     etapa(4, "Agente em modo Gemini (precisa da API no ar)")
     import httpx
     try:
-        httpx.get("http://127.0.0.1:8000/saude", timeout=5).raise_for_status()
+        httpx.get(f"{API}/saude", timeout=5).raise_for_status()
     except httpx.HTTPError:
-        print("   A API não está no ar: rode  python -m uvicorn api.servidor:app --port 8000")
+        print(f"   A API não está no ar em {API}: rode  python -m uvicorn api.servidor:app --port 8000")
         return 1
     from agente.agente import Agente
     rel["agente"] = []
     for q in ("Quanto comprar do I12 em 24/08/2026 se o fornecedor atrasar 7 dias?",
               "Quando um pedido é considerado cancelado?", "Qual a previsão do tempo para amanhã?"):
-        r = asyncio.run(Agente().responder(q))
+        r = asyncio.run(Agente(env_mcp={"REPOSICAO_API_URL": API}).responder(q))
         vn = r["verificacao_numeros"]
         print(f"   modo={r['modo']}  ferramentas={[c['ferramenta'] for c in r['chamadas']]}  "
               f"números={vn['numeros_na_resposta']} não rastreados={vn['nao_rastreados']}")
